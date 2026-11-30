@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { CustomExerciseSheet } from '../components/ExercisePicker';
 import { PageHead } from '../components/PageHead';
+import { isCompound } from '../data/exercises';
 import { RankCard } from '../components/RankCard';
 import { useBasisHint, useRanks } from '../lib/hooks';
-import { findLift, type HistSession, type RankResult } from '../lib/ranks';
+import { bodyPartOf, findLift, type HistSession, type RankResult } from '../lib/ranks';
 import { exerciseStats } from '../lib/stats';
 import { useStore } from '../lib/store';
 import { lastTopSet, rankTargetTable } from '../lib/targets';
@@ -56,7 +57,8 @@ function RankUpTable({ r, sessions }: { r: RankResult; sessions: HistSession[] }
 }
 
 export function ExerciseDetail({ id }: { id: string }) {
-  const { exercises, standards, settings, workouts, deleteExercise, pop, push } = useStore();
+  const { exercises, standards, settings, workouts, deleteExercise, saveExercise, pop, push } = useStore();
+  const gw = settings.groupWeights;
   const { entries, history } = useRanks();
   const ex = exercises.find((e) => e.id === id);
   const sessions = history.get(id) ?? [];
@@ -132,6 +134,24 @@ export function ExerciseDetail({ id }: { id: string }) {
       )}
 
       {!direct && <ParentLiftEditor exId={ex.id} />}
+
+      <div className="section-title">Lift type</div>
+      <div className="card col" style={{ gap: 8 }}>
+        <div className="seg">
+          {([true, false] as const).map((c) => (
+            <button key={String(c)} className={isCompound(ex) === c ? 'on' : ''} onClick={() => saveExercise({ ...ex, compound: c })}>
+              {c ? 'Compound' : 'Isolation'}
+            </button>
+          ))}
+        </div>
+        <div className="tiny muted">
+          {bodyPartOf(ex.muscle)
+            ? `Counts ${isCompound(ex) ? gw.compound : gw.isolation}× toward your ${bodyPartOf(ex.muscle)} rank${
+                rank?.confidence === 'Low' ? ` (× ${gw.provisional} because its standard is Provisional)` : ''
+              }. Weights are in Settings.`
+            : `${ex.muscle} exercises aren't part of a muscle-group rank.`}
+        </div>
+      </div>
 
       {ex.custom && (
         <div className="row mt">

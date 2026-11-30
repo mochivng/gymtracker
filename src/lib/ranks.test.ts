@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import std from '../data/rank-standards.json';
 import { e1rm, weightedRepsEquivalent } from './oneRm';
 import {
+  bodyPartOf,
+  groupRank,
+  liftWeight,
   confidenceFor,
   findLift,
   overallRank,
@@ -113,6 +116,33 @@ describe('ranks', () => {
         expect(t.length).toBe(24);
         for (let i = 1; i < 24; i++) expect(t[i]).toBeGreaterThanOrEqual(t[i - 1]);
       }
+  });
+  it('group rank: weighted average of standards-based ranks, skips Personal', () => {
+    const b = rankExercise(ex('Bench Press'), [sess([[100, 1]])], ctx)!; // Silver II, pos 7
+    const g = groupRank([
+      { ex: ex('Bench Press'), rank: { ...b, pos: 7, progress: 0 } },
+      { ex: ex('Pec Deck'), rank: { ...b, pos: 9, progress: 0 } },
+      { ex: ex('Incline Bench Press'), rank: { ...b, kind: 'personal', pos: 23, progress: 0 } },
+    ]);
+    // Bench (compound, High) weight 3 at pos 7; Pec Deck (isolation, Medium) weight 1 at pos 9 → 7.5
+    expect(g.pos).toBe(7);
+    expect(g.progress).toBeCloseTo(0.5, 5);
+    expect(g.count).toBe(2);
+    expect(g.personal).toBe(1);
+    // equal weights → plain average
+    expect(groupRank(
+      [
+        { ex: ex('Bench Press'), rank: { ...b, pos: 7, progress: 0 } },
+        { ex: ex('Pec Deck'), rank: { ...b, pos: 9, progress: 0 } },
+      ],
+      { compound: 1, isolation: 1, provisional: 1 },
+    ).pos).toBe(8);
+    // Provisional halves the weight; compound flag override wins over the default list
+    const lw = liftWeight(ex('Pec Deck', { compound: true }), { ...b, confidence: 'Low' }, { compound: 3, isolation: 1, provisional: 0.5 });
+    expect(lw).toBe(1.5);
+    expect(bodyPartOf('Triceps')).toBe('Arms');
+    expect(bodyPartOf('Glutes')).toBe('Legs');
+    expect(bodyPartOf('Core')).toBeNull();
   });
   it('overall rank averages main lifts only', () => {
     const b = rankExercise(ex('Bench Press'), [sess([[100, 1]])], ctx)!; // Silver II

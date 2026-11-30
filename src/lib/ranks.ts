@@ -1,5 +1,6 @@
 import { e1rm, weightedRepsEquivalent } from './oneRm';
-import type { Exercise, LiftStandard, Sex, SetType, StandardsFile } from './types';
+import { isCompound } from '../data/exercises';
+import { DEFAULT_GROUP_WEIGHTS, type Exercise, type GroupWeights, type LiftStandard, type MuscleGroup, type Sex, type SetType, type StandardsFile } from './types';
 
 export const TIERS = ['Iron', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Emerald', 'Diamond', 'Master'] as const;
 export const DIVS = ['I', 'II', 'III'] as const;
@@ -222,6 +223,57 @@ export function rankExercise(ex: Exercise, sessions: HistSession[], ctx: RankCon
     neededKind: 'pct',
     ...(useReps ? { targetReps: Math.ceil(target - 1e-9) } : { targetE1rm: target }),
   };
+}
+
+/** Coarse body-part groups for the Ranks screen. Core / Full Body only show under "All". */
+export const BODY_PARTS = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs'] as const;
+export type BodyPart = (typeof BODY_PARTS)[number];
+const BODY_PART_OF: Partial<Record<MuscleGroup, BodyPart>> = {
+  Chest: 'Chest',
+  Back: 'Back',
+  Shoulders: 'Shoulders',
+  Biceps: 'Arms',
+  Triceps: 'Arms',
+  Forearms: 'Arms',
+  Quads: 'Legs',
+  Hamstrings: 'Legs',
+  Glutes: 'Legs',
+  Calves: 'Legs',
+};
+export const bodyPartOf = (m: MuscleGroup): BodyPart | null => BODY_PART_OF[m] ?? null;
+
+/** How much one ranked lift counts toward its group. */
+export function liftWeight(ex: Exercise, rank: RankResult, w: GroupWeights): number {
+  const base = isCompound(ex) ? w.compound : w.isolation;
+  return rank.confidence === 'Low' ? base * w.provisional : base;
+}
+
+/**
+ * Rank for a set of exercises: weighted average position (incl. progress) of every placed,
+ * standards-based rank. Compounds count more than isolation lifts and Provisional standards
+ * count less (weights are editable in Settings). Personal ranks (% gain) aren't comparable,
+ * so they're excluded.
+ */
+export function groupRank(entries: { ex: Exercise; rank: RankResult | null }[], weights: GroupWeights = DEFAULT_GROUP_WEIGHTS) {
+  let sum = 0;
+  let total = 0;
+  let count = 0;
+  let personal = 0;
+  for (const { ex, rank } of entries) {
+    if (!isPlaced(rank)) continue;
+    if (rank.kind === 'personal') {
+      personal++;
+      continue;
+    }
+    const w = Math.max(0, liftWeight(ex, rank, weights));
+    sum += (rank.pos + rank.progress) * w;
+    total += w;
+    count++;
+  }
+  if (!count || total <= 0) return { pos: null as number | null, progress: 0, count, personal };
+  const avg = sum / total;
+  const pos = Math.min(MAX_POS, Math.floor(avg + 1e-9));
+  return { pos, progress: Math.min(1, avg - pos), count, personal };
 }
 
 /** Main compound groups used for the overall rank. Any listed variant counts; best variant wins. */

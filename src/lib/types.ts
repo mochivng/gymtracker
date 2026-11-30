@@ -49,7 +49,18 @@ export interface Exercise {
   parentRatio?: number;
   /** Per-exercise rest timer default, seconds. */
   restSec?: number;
+  /** Compound vs isolation, for muscle-group rank weighting. Unset = library default. */
+  compound?: boolean;
 }
+
+/** How much each ranked lift counts toward its muscle group's rank. */
+export interface GroupWeights {
+  compound: number;
+  isolation: number;
+  /** Multiplier applied on top for Provisional (Low-confidence) standards */
+  provisional: number;
+}
+export const DEFAULT_GROUP_WEIGHTS: GroupWeights = { compound: 3, isolation: 1, provisional: 0.5 };
 
 /** Weights are always stored in kg. */
 export interface WSet {
@@ -110,6 +121,7 @@ export interface Settings {
   /** Personal rank thresholds (% e1RM gain) for the start of each tier. */
   personalThresholds: number[];
   soundOn: boolean;
+  groupWeights: GroupWeights;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -118,6 +130,7 @@ export const DEFAULT_SETTINGS: Settings = {
   defaultRestSec: 120,
   personalThresholds: [0, 5, 10, 20, 30, 45, 60, 80],
   soundOn: true,
+  groupWeights: DEFAULT_GROUP_WEIGHTS,
 };
 
 /* ---------- rank-standards.json shape ---------- */

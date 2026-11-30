@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { exportBackup, importBackup } from '../lib/backup';
 import { TIERS } from '../lib/ranks';
 import { useStore } from '../lib/store';
+import { DEFAULT_GROUP_WEIGHTS } from '../lib/types';
 import { fmtClock, fmtDate, fmtW, fromDisplay } from '../lib/units';
 
 export function SettingsTab() {
@@ -9,6 +10,8 @@ export function SettingsTab() {
   const [bw, setBw] = useState('');
   const [msg, setMsg] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
+  const [weightsKey, setWeightsKey] = useState(0);
+  const gw = settings.groupWeights;
   const unit = settings.unit;
   const sortedBw = [...bodyweight].sort((a, b) => b.date - a.date);
   const backupAge = settings.lastBackupAt ? Math.floor((Date.now() - settings.lastBackupAt) / 86400000) : null;
@@ -104,6 +107,49 @@ export function SettingsTab() {
           ))}
         </div>
         <button className="btn sm" onClick={() => updateSettings({ personalThresholds: [0, 5, 10, 20, 30, 45, 60, 80] })}>Reset personal thresholds</button>
+      </div>
+
+      <div className="section-title">Muscle-group rank weights</div>
+      <div className="card col" style={{ gap: 10 }} key={weightsKey}>
+        <div className="small dim">
+          A muscle group's rank is a weighted average of its ranked lifts. Higher weight = that lift counts more. Mark an exercise as compound or isolation on its page.
+        </div>
+        {(
+          [
+            ['compound', 'Compound lifts', 'e.g. bench, squat, rows'],
+            ['isolation', 'Isolation lifts', 'e.g. curls, raises, extensions'],
+            ['provisional', 'Provisional multiplier', 'applied on top for Low-confidence standards'],
+          ] as const
+        ).map(([k, label, hint]) => (
+          <div key={k} className="row between">
+            <div className="grow">
+              <div>{label}</div>
+              <div className="tiny muted">{hint}</div>
+            </div>
+            <div className="row" style={{ gap: 4, width: 96 }}>
+              <input
+                inputMode="decimal"
+                defaultValue={String(gw[k])}
+                onChange={(e) => {
+                  const v = Number(e.target.value.replace(',', '.'));
+                  if (e.target.value.trim() === '' || isNaN(v) || v < 0) return;
+                  updateSettings({ groupWeights: { ...gw, [k]: v } });
+                }}
+                style={{ textAlign: 'center', padding: '8px 4px' }}
+              />
+              <span className="muted">×</span>
+            </div>
+          </div>
+        ))}
+        <button
+          className="btn sm"
+          onClick={() => {
+            updateSettings({ groupWeights: DEFAULT_GROUP_WEIGHTS });
+            setWeightsKey((n) => n + 1);
+          }}
+        >
+          Reset weights (3× / 1× / 0.5×)
+        </button>
       </div>
 
       <div className="section-title">Backup</div>

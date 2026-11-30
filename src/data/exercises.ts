@@ -110,6 +110,23 @@ const EXTRA: [string, Equipment, MuscleGroup, string[]][] = [
   ['Farmer\'s Walk', 'Dumbbell', 'Full Body', ['Farmers Carry']],
 ];
 
+/** Multi-joint lifts. Everything else defaults to isolation; editable per exercise. */
+export const DEFAULT_COMPOUNDS = new Set([
+  // standards lifts
+  'Bench Press', 'Squat', 'Deadlift', 'Overhead Press', 'Close-Grip Bench Press', 'Upright Row',
+  'Smith Machine Bench Press', 'Smith Machine Incline Bench Press', 'Smith Machine Squat', 'Smith Machine RDL',
+  'Hip Thrust', 'Glute Bridge', 'Smith Machine Hip Thrust',
+  'Pull-Ups', 'Lat Pulldown', 'Seated Cable Row', 'Single-Arm Seated Cable Row',
+  // extra library lifts
+  'Incline Bench Press', 'Decline Bench Press', 'Dumbbell Bench Press', 'Incline Dumbbell Press', 'Machine Chest Press',
+  'Dips', 'Push-Ups', 'Front Squat', 'Leg Press', 'Hack Squat', 'Bulgarian Split Squat', 'Goblet Squat', 'Walking Lunge',
+  'Romanian Deadlift', 'Sumo Deadlift', 'Trap Bar Deadlift', 'Good Morning', 'Power Clean', "Farmer's Walk",
+  'Barbell Row', 'Dumbbell Row', 'T-Bar Row', 'Machine Row', 'Chin-Ups', 'Assisted Pull-Up',
+  'Machine Shoulder Press', 'Dumbbell Shoulder Press', 'Smith Machine Overhead Press', 'Arnold Press',
+]);
+
+export const isCompound = (ex: Exercise) => ex.compound ?? DEFAULT_COMPOUNDS.has(ex.name);
+
 export const slug = (s: string) =>
   s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
