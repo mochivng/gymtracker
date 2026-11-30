@@ -7,7 +7,7 @@ import { useStore } from '../lib/store';
 import { fmtDuration, fmtVolume, fmtW } from '../lib/units';
 import { routineFromWorkout } from '../lib/workouts';
 
-const PR_LABEL = { weight: 'Heaviest weight', e1rm: 'Best est. 1RM', volume: 'Best set volume', reps: 'Most reps' };
+const PR_LABEL = { weight: 'Heaviest weight', e1rm: 'Strongest set', volume: 'Best set volume', reps: 'Most reps' };
 
 export function FinishScreen({ id }: { id: string }) {
   const { workouts, exercises, settings, setTab, saveRoutine } = useStore();
@@ -70,7 +70,7 @@ export function FinishScreen({ id }: { id: string }) {
                   <div className="small muted">{PR_LABEL[p.kind]}</div>
                 </div>
                 <div className="bold" style={{ color: 'var(--accent)' }}>
-                  {p.kind === 'reps' ? `${p.value} reps` : `${fmtW(p.value, unit)} ${unit}`}
+                  {p.kind === 'reps' ? `${p.value} reps` : p.kind === 'e1rm' ? `${fmtW(p.value, unit)} ${unit} × ${p.reps}` : `${fmtW(p.value, unit)} ${unit}`}
                 </div>
               </div>
             ))}

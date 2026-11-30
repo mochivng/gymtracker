@@ -63,7 +63,18 @@ export interface RankResult {
   note?: string;
   /** True when ranking is blocked because bodyweight is missing */
   needsBodyweight?: boolean;
+  /** True when every logged working set is over RANK_MAX_REPS reps, so nothing counts toward rank yet */
+  needsLowReps?: boolean;
+  /** Highest rep count logged (for the needsLowReps message) */
+  minRepsLogged?: number;
+  /** Weight-based ranks: the e1RM (kg, in this exercise's logged weight) needed for the next step */
+  targetE1rm?: number;
+  /** Rep-based ranks: the clean rep count needed for the next step */
+  targetReps?: number;
 }
+
+/** Ranked results that actually place the user (not blocked by missing bodyweight / rep range). */
+export const isPlaced = (r: RankResult | null | undefined): r is RankResult => !!r && !r.needsBodyweight && !r.needsLowReps;
 
 /** Generic placement: highest threshold reached, progress toward next (cap after Master III). */
 export function place(score: number, th: number[], cap: number) {
@@ -77,12 +88,15 @@ export function place(score: number, th: number[], cap: number) {
 
 const countsForRank = (s: HistSet) => s.type !== 'warmup' && (s.reps ?? 0) > 0;
 
-/** Best e1RM over working sets of 1–10 reps (sets over 10 reps and warm-ups ignored). */
+/** Highest rep count a set may have and still count toward rank (Epley is used above 10 reps). */
+export const RANK_MAX_REPS = 15;
+
+/** Best e1RM over working sets of 1–RANK_MAX_REPS reps (higher-rep sets and warm-ups ignored). */
 export function bestRankE1rm(sessions: HistSession[]): number {
   let best = 0;
   for (const se of sessions)
     for (const s of se.sets)
-      if (countsForRank(s) && (s.reps ?? 0) <= 10 && (s.weight ?? 0) > 0) best = Math.max(best, e1rm(s.weight!, s.reps!));
+      if (countsForRank(s) && (s.reps ?? 0) <= RANK_MAX_REPS && (s.weight ?? 0) > 0) best = Math.max(best, e1rm(s.weight!, s.reps!));
   return best;
 }
 
@@ -122,15 +136,17 @@ function sessionValue(se: HistSession, useReps: boolean): number {
   return best;
 }
 
-export function personalScore(sessions: HistSession[]): number | null {
+export function personalInfo(sessions: HistSession[]): { score: number; baseline: number; useReps: boolean } | null {
   const sorted = [...sessions].sort((a, b) => a.date - b.date);
   const useReps = !sorted.some((se) => se.sets.some((s) => countsForRank(s) && (s.weight ?? 0) > 0));
   const vals = sorted.map((se) => sessionValue(se, useReps)).filter((v) => v > 0);
   if (!vals.length) return null;
   const baseline = Math.max(...vals.slice(0, 3));
   const best = Math.max(...vals);
-  return baseline > 0 ? (best / baseline - 1) * 100 : 0;
+  return { score: baseline > 0 ? (best / baseline - 1) * 100 : 0, baseline, useReps };
 }
+
+export const personalScore = (sessions: HistSession[]) => personalInfo(sessions)?.score ?? null;
 
 export interface RankContext {
   std: StandardsFile;
@@ -159,25 +175,53 @@ export function rankExercise(ex: Exercise, sessions: HistSession[], ctx: RankCon
     if (lift.metric === 'max_reps') {
       const score = bestPullupReps(sessions, ctx.bw);
       const p = place(score, th, cap);
-      return { ...base, pos: p.pos, progress: p.progress, score, nextLabel: p.nextLabel, needed: Math.max(1, Math.ceil(p.hi - score - 1e-9)), neededKind: 'reps' };
+      return {
+        ...base,
+        pos: p.pos,
+        progress: p.progress,
+        score,
+        nextLabel: p.nextLabel,
+        needed: Math.max(1, Math.ceil(p.hi - score - 1e-9)),
+        neededKind: 'reps',
+        targetReps: Math.max(Math.floor(score) + 1, Math.ceil(p.hi - 1e-9)),
+      };
     }
     const ratio = parent ? ex.parentRatio || 1 : 1;
     const best = bestRankE1rm(sessions) * ratio;
     if (!ctx.bw) {
       return { ...base, pos: 0, progress: 0, score: 0, nextLabel: null, needed: 0, neededKind: 'kg', needsBodyweight: true };
     }
-    if (best <= 0) return null; // only >10-rep sets so far
+    if (best <= 0) {
+      // Only sets over RANK_MAX_REPS reps so far: they don't count toward rank.
+      let minReps = Infinity;
+      for (const se of sessions) for (const s of se.sets) if (countsForRank(s) && (s.weight ?? 0) > 0) minReps = Math.min(minReps, s.reps!);
+      if (minReps === Infinity) return null;
+      return { ...base, pos: 0, progress: 0, score: 0, nextLabel: null, needed: 0, neededKind: 'kg', needsLowReps: true, minRepsLogged: minReps };
+    }
     const score = best / ctx.bw;
     const p = place(score, th, cap);
     const needed = Math.max(0, (p.hi * ctx.bw - best) / ratio);
-    return { ...base, pos: p.pos, progress: p.progress, score, nextLabel: p.nextLabel, needed, neededKind: 'kg' };
+    // e1RM this exercise needs (in its own logged weight) for the next division
+    const targetE1rm = (p.hi * ctx.bw) / ratio;
+    return { ...base, pos: p.pos, progress: p.progress, score, nextLabel: p.nextLabel, needed, neededKind: 'kg', targetE1rm };
   }
 
-  const score = personalScore(sessions);
-  if (score == null) return null;
+  const info = personalInfo(sessions);
+  if (info == null) return null;
+  const { score, baseline, useReps } = info;
   const { th, cap } = personalThresholds(ctx.personalTierStarts);
   const p = place(score, th, cap);
-  return { kind: 'personal', pos: p.pos, progress: p.progress, score, nextLabel: p.nextLabel, needed: Math.max(0, p.hi - score), neededKind: 'pct' };
+  const target = baseline * (1 + p.hi / 100);
+  return {
+    kind: 'personal',
+    pos: p.pos,
+    progress: p.progress,
+    score,
+    nextLabel: p.nextLabel,
+    needed: Math.max(0, p.hi - score),
+    neededKind: 'pct',
+    ...(useReps ? { targetReps: Math.ceil(target - 1e-9) } : { targetE1rm: target }),
+  };
 }
 
 /** Main compound groups used for the overall rank. Any listed variant counts; best variant wins. */
@@ -195,7 +239,7 @@ export function overallRank(entries: { ex: Exercise; rank: RankResult | null }[]
     const keys = new Set(g.names.map(norm));
     let best: number | null = null;
     for (const { ex, rank } of entries) {
-      if (!rank || rank.kind === 'personal' || rank.needsBodyweight) continue;
+      if (!isPlaced(rank) || rank.kind === 'personal') continue;
       if (!keys.has(norm(ex.name))) continue;
       best = best == null ? rank.pos + rank.progress : Math.max(best, rank.pos + rank.progress);
     }

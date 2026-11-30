@@ -1,5 +1,5 @@
 import { e1rm } from './oneRm';
-import { rankExercise, type HistSession, type RankContext, type RankResult } from './ranks';
+import { isPlaced, rankExercise, type HistSession, type RankContext, type RankResult } from './ranks';
 import type { BodyweightEntry, Exercise, Workout } from './types';
 
 /** Completed sets of finished workouts, grouped per exercise, oldest first. */
@@ -26,6 +26,8 @@ export function buildHistory(workouts: Workout[], opts: { excludeId?: string; be
 export interface ExerciseStats {
   /** Heaviest working set (most reps at that weight). */
   bestSet: { weight: number; reps: number };
+  /** The set with the highest estimated strength (weight × reps combination) */
+  bestE1rmSet: { weight: number; reps: number };
   bestWeight: number;
   bestE1rm: number;
   bestVolume: number;
@@ -36,7 +38,7 @@ export interface ExerciseStats {
 }
 
 export function exerciseStats(sessions: HistSession[]): ExerciseStats {
-  const st: ExerciseStats = { bestSet: { weight: 0, reps: 0 }, bestWeight: 0, bestE1rm: 0, bestVolume: 0, maxReps: 0, repPRs: {}, series: [], sessions: sessions.length };
+  const st: ExerciseStats = { bestSet: { weight: 0, reps: 0 }, bestE1rmSet: { weight: 0, reps: 0 }, bestWeight: 0, bestE1rm: 0, bestVolume: 0, maxReps: 0, repPRs: {}, series: [], sessions: sessions.length };
   for (const se of sessions) {
     let sessBest = 0;
     let sessReps = 0;
@@ -51,6 +53,7 @@ export function exerciseStats(sessions: HistSession[]): ExerciseStats {
         if (w > st.bestSet.weight || (w === st.bestSet.weight && r > st.bestSet.reps)) st.bestSet = { weight: w, reps: r };
         st.bestWeight = Math.max(st.bestWeight, w);
         const e = e1rm(w, r);
+        if (e > st.bestE1rm) st.bestE1rmSet = { weight: w, reps: r };
         st.bestE1rm = Math.max(st.bestE1rm, e);
         sessBest = Math.max(sessBest, e);
         st.bestVolume = Math.max(st.bestVolume, w * r);
@@ -92,7 +95,7 @@ export function workoutPRs(w: Workout, all: Workout[]): PR[] {
     const a = exerciseStats(before);
     const b = exerciseStats(sessions);
     if (b.bestWeight > a.bestWeight + 1e-6) out.push({ exerciseId: exId, kind: 'weight', value: b.bestWeight });
-    if (b.bestE1rm > a.bestE1rm + 1e-6) out.push({ exerciseId: exId, kind: 'e1rm', value: b.bestE1rm });
+    if (b.bestE1rm > a.bestE1rm + 1e-6) out.push({ exerciseId: exId, kind: 'e1rm', value: b.bestE1rmSet.weight, reps: b.bestE1rmSet.reps });
     if (b.bestVolume > a.bestVolume + 1e-6) out.push({ exerciseId: exId, kind: 'volume', value: b.bestVolume });
     if (a.bestWeight === 0 && b.maxReps > a.maxReps) out.push({ exerciseId: exId, kind: 'reps', value: b.maxReps });
   }
@@ -124,8 +127,8 @@ export function workoutRankUps(w: Workout, all: Workout[], exercises: Exercise[]
     if (!ids.has(ex.id)) continue;
     const a = prior.get(ex.id)?.length ? rankExercise(ex, prior.get(ex.id)!, ctx) : null;
     const b = withW.get(ex.id)?.length ? rankExercise(ex, withW.get(ex.id)!, ctx) : null;
-    if (!b || b.needsBodyweight) continue;
-    if (!a) {
+    if (!isPlaced(b)) continue;
+    if (!isPlaced(a)) {
       if (b.kind !== 'personal') ups.push({ exerciseId: ex.id, from: null, to: b.pos });
     } else if (b.pos > a.pos) ups.push({ exerciseId: ex.id, from: a.pos, to: b.pos });
   }

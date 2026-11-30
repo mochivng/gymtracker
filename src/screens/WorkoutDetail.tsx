@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { PageHead } from '../components/PageHead';
 import { Menu } from '../components/Sheet';
 import { IconMore } from '../components/icons';
-import { e1rm } from '../lib/oneRm';
 import { doneSetCount, workoutPRs, workoutVolume } from '../lib/stats';
 import { useStore } from '../lib/store';
 import { fmtDate, fmtDuration, fmtVolume, fmtW } from '../lib/units';
@@ -54,9 +53,7 @@ export function WorkoutDetail({ id }: { id: string }) {
                   <span className={`set-type ${s.type}`} style={{ width: 30, height: 26, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>{label}</span>
                   <span className="grow bold">
                     {s.weight ? `${fmtW(s.weight, unit)} ${unit}` : 'BW'} × {s.reps}
-                  </span>
-                  {s.weight && s.reps && s.type !== 'warmup' ? <span className="muted">e1RM {fmtW(e1rm(s.weight, s.reps), unit)}</span> : null}
-                </div>
+                  </span>                </div>
               );
             })}
           </div>

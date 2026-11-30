@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { ProgressBar, RankCard } from '../components/RankCard';
 import { TierEmblem, tierColor } from '../components/TierEmblem';
 import { useRanks } from '../lib/hooks';
-import { posLabel, tierOf } from '../lib/ranks';
+import { isPlaced, posLabel, tierOf } from '../lib/ranks';
 import { exerciseStats } from '../lib/stats';
 import { useStore } from '../lib/store';
 import { MUSCLE_GROUPS, type MuscleGroup } from '../lib/types';
@@ -16,7 +16,10 @@ export function RanksTab() {
     () =>
       entries
         .filter((e) => e.rank && (muscle === 'All' || e.ex.muscle === muscle))
-        .sort((a, b) => (b.rank!.pos + b.rank!.progress) - (a.rank!.pos + a.rank!.progress)),
+        .sort((a, b) => {
+          const v = (r: typeof a.rank) => (isPlaced(r) ? r.pos + r.progress : -1);
+          return v(b.rank) - v(a.rank);
+        }),
     [entries, muscle],
   );
   const musclesPresent = new Set(entries.map((e) => e.ex.muscle));
@@ -68,7 +71,7 @@ export function RanksTab() {
 
       {ranked.length === 0 && <div className="card muted small">No ranked exercises yet. Finish a workout to see your ranks.</div>}
       {ranked.map(({ ex, rank }) => (
-        <RankCard key={ex.id} r={rank!} title={ex.name} compact stats={exerciseStats(history.get(ex.id) ?? [])} onClick={() => push({ name: 'exercise', id: ex.id })} />
+        <RankCard key={ex.id} r={rank!} title={ex.name} compact sessions={history.get(ex.id) ?? []} stats={exerciseStats(history.get(ex.id) ?? [])} onClick={() => push({ name: 'exercise', id: ex.id })} />
       ))}
     </div>
   );

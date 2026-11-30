@@ -69,7 +69,7 @@ Then watch the **Actions** tab on GitHub. A deploy takes about one minute. Your 
 
 ## How ranks work
 
-- **Score:** for `e1rm_bodyweight_ratio` lifts, the score is best estimated 1RM ÷ your latest bodyweight. The 1RM estimate follows Strength Level: Brzycki below 8 reps, Epley above 10, and a linear blend for 8–10 reps. Warm-up sets and sets over 10 reps never count.
+- **Score:** for `e1rm_bodyweight_ratio` lifts, the score is best estimated 1RM ÷ your latest bodyweight. The 1RM estimate follows Strength Level: Brzycki below 8 reps, Epley above 10, and a linear blend for 8–10 reps. Sets of up to 15 reps count toward rank; warm-up sets and sets over 15 reps never do. A lift with only 16+ rep sets shows as **Unranked** with the reason. To change the limit, edit `RANK_MAX_REPS` in `src/lib/ranks.ts`.
 - **Pull-ups (`max_reps`):** ranked by best rep count. For weighted reps, log only the added weight; the app converts the set to equivalent bodyweight reps (inverse Epley on bodyweight + added load).
 - **Basis:** log weights the way each lift's `basis` says. The app shows a hint under each exercise, for example one dumbbell's weight for `per_dumbbell`, or only the added load for `added_load`. Values are never doubled.
 - **Divisions:** a division is reached when your score is at least its threshold. The progress bar shows how far you are to the next division. Inside Master III, the bar ends at `masterCap`.

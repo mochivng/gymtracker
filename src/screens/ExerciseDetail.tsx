@@ -1,13 +1,59 @@
 import { useMemo, useState } from 'react';
 import { CustomExerciseSheet } from '../components/ExercisePicker';
-import { LineChart } from '../components/LineChart';
 import { PageHead } from '../components/PageHead';
 import { RankCard } from '../components/RankCard';
 import { useBasisHint, useRanks } from '../lib/hooks';
-import { findLift } from '../lib/ranks';
+import { findLift, type HistSession, type RankResult } from '../lib/ranks';
 import { exerciseStats } from '../lib/stats';
 import { useStore } from '../lib/store';
-import { fmtShortDate, fmtW, toDisplay } from '../lib/units';
+import { lastTopSet, rankTargetTable } from '../lib/targets';
+import { fmtShortDate, fmtW } from '../lib/units';
+
+/** Replaces the e1RM chart: what weight × reps gets the next division. */
+function RankUpTable({ r, sessions }: { r: RankResult; sessions: HistSession[] }) {
+  const unit = useStore((s) => s.settings.unit);
+  if (!r.nextLabel || r.needsBodyweight || r.needsLowReps) return null;
+  const next = r.nextLabel === 'Master cap' ? 'the top of Master' : r.nextLabel;
+  const last = lastTopSet(sessions);
+
+  if (r.targetReps != null) {
+    return (
+      <>
+        <div className="section-title">To reach {next}</div>
+        <div className="card">
+          <div style={{ fontSize: 22, fontWeight: 800 }}>{r.targetReps} clean reps</div>
+          <div className="small muted">in one set</div>
+        </div>
+      </>
+    );
+  }
+  const rows = rankTargetTable(r, unit);
+  const nearest = last ? rows.reduce((a, b) => (Math.abs(b.reps - last.reps) < Math.abs(a.reps - last.reps) ? b : a)).reps : null;
+  return (
+    <>
+      <div className="section-title">To reach {next}: hit any one set</div>
+      <div className="card" style={{ padding: '4px 14px' }}>
+        {last && (
+          <div className="small muted" style={{ padding: '8px 0 4px' }}>
+            Last time your top set was <b className="dim">{fmtW(last.weight, unit)} {unit} × {last.reps}</b>
+          </div>
+        )}
+        {rows.map((row) => (
+          <div
+            key={row.reps}
+            className="list-item"
+            style={{ minHeight: 44, padding: '8px 6px', margin: '0 -6px', borderRadius: 8, background: row.reps === nearest ? 'rgba(255,181,71,.1)' : undefined }}
+          >
+            <span className="grow bold" style={{ fontSize: 17 }}>
+              {fmtW(row.weight, unit)} {unit}
+            </span>
+            <span className="dim">× {row.reps} rep{row.reps > 1 ? 's' : ''}</span>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
 
 export function ExerciseDetail({ id }: { id: string }) {
   const { exercises, standards, settings, workouts, deleteExercise, pop, push } = useStore();
@@ -23,7 +69,6 @@ export function ExerciseDetail({ id }: { id: string }) {
   const rank = entries.find((e) => e.ex.id === id)?.rank ?? null;
   const direct = findLift(standards, [ex.name, ...ex.aliases]);
   const isReps = direct?.metric === 'max_reps' || (stats.bestWeight === 0 && stats.maxReps > 0);
-  const series = stats.series.filter((p) => (isReps ? p.reps > 0 : p.e1rm > 0)).map((p) => ({ x: p.date, y: isReps ? p.reps : toDisplay(p.e1rm, unit) }));
   const repKeys = Object.keys(stats.repPRs).map(Number).sort((a, b) => a - b);
   const usedIn = workouts.filter((w) => w.exercises.some((we) => we.exerciseId === id)).length;
 
@@ -36,7 +81,7 @@ export function ExerciseDetail({ id }: { id: string }) {
       </div>
       {hint && <div className="small dim mb">ℹ️ {hint}</div>}
 
-      {rank ? <RankCard r={rank} stats={stats} /> : <div className="card muted small">Log a working set to get a rank.</div>}
+      {rank ? <RankCard r={rank} stats={stats} sessions={sessions} /> :<div className="card muted small">Log a working set to get a rank.</div>}
 
       {sessions.length > 0 && (
         <>
@@ -49,17 +94,14 @@ export function ExerciseDetail({ id }: { id: string }) {
             ) : (
               <>
                 <div className="stat"><div className="k">Best weight</div><div className="v">{fmtW(stats.bestWeight, unit, true)}</div></div>
-                <div className="stat"><div className="k">Best est. 1RM</div><div className="v">{fmtW(stats.bestE1rm, unit, true)}</div></div>
+                <div className="stat"><div className="k">Best set</div><div className="v">{fmtW(stats.bestSet.weight, unit)} × {stats.bestSet.reps}</div></div>
                 <div className="stat"><div className="k">Best set volume</div><div className="v">{fmtW(stats.bestVolume, unit, true)}</div></div>
                 <div className="stat"><div className="k">Max reps</div><div className="v">{stats.maxReps}</div></div>
               </>
             )}
           </div>
 
-          <div className="section-title">{isReps ? 'Best reps over time' : 'Estimated 1RM over time'}</div>
-          <div className="card">
-            <LineChart points={series} unitLabel={isReps ? 'reps' : unit} />
-          </div>
+          {rank && <RankUpTable r={rank} sessions={sessions} />}
 
           {repKeys.length > 0 && (
             <>

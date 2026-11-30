@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { CustomExerciseSheet, matchesSearch } from '../components/ExercisePicker';
 import { TierEmblem } from '../components/TierEmblem';
 import { useRanks } from '../lib/hooks';
-import { posLabel } from '../lib/ranks';
+import { isPlaced, posLabel } from '../lib/ranks';
 import { useStore } from '../lib/store';
 import { MUSCLE_GROUPS, type MuscleGroup } from '../lib/types';
 
@@ -43,7 +43,7 @@ export function ExercisesTab() {
                   {history.get(e.id) ? ` · ${history.get(e.id)!.length} sessions` : ''}
                 </div>
               </div>
-              {r && !r.needsBodyweight && (
+              {isPlaced(r) && (
                 <div className="row" style={{ gap: 6 }}>
                   <span className="small dim">{posLabel(r.pos)}</span>
                   <TierEmblem pos={r.pos} size={30} personal={r.kind === 'personal'} />

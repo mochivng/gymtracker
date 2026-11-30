@@ -45,10 +45,22 @@ describe('ranks', () => {
     expect(r.nextLabel).toBe('Silver III');
     expect(r.needed).toBeCloseTo(5, 5); // 1.05 * 100 - 100
   });
-  it('ignores warm-ups and sets over 10 reps', () => {
-    const r = rankExercise(ex('Bench Press'), [sess([[200, 1, 'warmup'], [100, 15], [60, 1]])], ctx)!;
+  it('ignores warm-ups and sets over 15 reps', () => {
+    const r = rankExercise(ex('Bench Press'), [sess([[200, 1, 'warmup'], [100, 16], [60, 1]])], ctx)!;
     expect(r.score).toBeCloseTo(0.6, 5);
     expect(posLabel(r.pos)).toBe('Iron III');
+  });
+  it('counts 11–15 rep sets using Epley', () => {
+    const r = rankExercise(ex('Barbell Shrug'), [sess([[60, 12]])], ctx)!;
+    expect(r.needsLowReps).toBeUndefined();
+    expect(r.score).toBeCloseTo((60 * (1 + 12 / 30)) / 100, 5);
+  });
+  it('only >15-rep sets: unranked with an explanation, not silently null', () => {
+    const r = rankExercise(ex('Barbell Shrug'), [sess([[61, 20], [61, 18]])], ctx)!;
+    expect(r.needsLowReps).toBe(true);
+    expect(r.minRepsLogged).toBe(18);
+    const ok = rankExercise(ex('Barbell Shrug'), [sess([[61, 20], [61, 15]])], ctx)!;
+    expect(ok.needsLowReps).toBeUndefined();
   });
   it('Master III progress uses masterCap', () => {
     const r = rankExercise(ex('Bench Press'), [sess([[233.35, 1]])], ctx)!;
