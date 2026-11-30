@@ -1,0 +1,6249 @@
+{
+ "version": 2,
+ "unit": "estimated 1RM divided by bodyweight, except lifts with metric max_reps",
+ "version_note": "v2: added Smith machine lifts, pull-ups, single-arm cable variations, Bayesian curl, aliases",
+ "tiers": [
+  "Iron",
+  "Bronze",
+  "Silver",
+  "Gold",
+  "Platinum",
+  "Emerald",
+  "Diamond",
+  "Master"
+ ],
+ "divisions": [
+  "I",
+  "II",
+  "III"
+ ],
+ "divisionOrder": "I is the lowest division in a tier, III is the highest; after III comes I of the next tier",
+ "percentileMapping": {
+  "Iron": "below 5th percentile",
+  "Bronze": "5th (SL Beginner)",
+  "Silver": "20th (SL Novice)",
+  "Gold": "~35th (midpoint Novice-Intermediate)",
+  "Platinum": "50th (SL Intermediate)",
+  "Emerald": "~65th (midpoint Intermediate-Advanced)",
+  "Diamond": "80th (SL Advanced)",
+  "Master": "95th+ (SL Elite)"
+ },
+ "masterCapNote": "Master III upper bound = Elite + (Elite - Advanced). Extrapolated, used only for the progress bar inside Master.",
+ "source": "Strength Level (strengthlevel.com) community standards; Low-confidence lifts are derived or proxy values. All values editable.",
+ "lifts": [
+  {
+   "exercise": "Bench Press",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "barbell_total",
+   "confidence": "High",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.217,
+     "III": 0.433
+    },
+    "Bronze": {
+     "I": 0.65,
+     "II": 0.75,
+     "III": 0.85
+    },
+    "Silver": {
+     "I": 0.95,
+     "II": 1.0,
+     "III": 1.05
+    },
+    "Gold": {
+     "I": 1.1,
+     "II": 1.15,
+     "III": 1.2
+    },
+    "Platinum": {
+     "I": 1.25,
+     "II": 1.308,
+     "III": 1.367
+    },
+    "Emerald": {
+     "I": 1.425,
+     "II": 1.483,
+     "III": 1.542
+    },
+    "Diamond": {
+     "I": 1.6,
+     "II": 1.733,
+     "III": 1.867
+    },
+    "Master": {
+     "I": 2.0,
+     "II": 2.133,
+     "III": 2.267
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.1,
+     "III": 0.2
+    },
+    "Bronze": {
+     "I": 0.3,
+     "II": 0.367,
+     "III": 0.433
+    },
+    "Silver": {
+     "I": 0.5,
+     "II": 0.542,
+     "III": 0.583
+    },
+    "Gold": {
+     "I": 0.625,
+     "II": 0.667,
+     "III": 0.708
+    },
+    "Platinum": {
+     "I": 0.75,
+     "II": 0.808,
+     "III": 0.867
+    },
+    "Emerald": {
+     "I": 0.925,
+     "II": 0.983,
+     "III": 1.042
+    },
+    "Diamond": {
+     "I": 1.1,
+     "II": 1.217,
+     "III": 1.333
+    },
+    "Master": {
+     "I": 1.45,
+     "II": 1.567,
+     "III": 1.683
+    }
+   },
+   "masterCap": {
+    "male": 2.4,
+    "female": 1.8
+   }
+  },
+  {
+   "exercise": "Squat",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "barbell_total",
+   "confidence": "High",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.283,
+     "III": 0.567
+    },
+    "Bronze": {
+     "I": 0.85,
+     "II": 0.983,
+     "III": 1.117
+    },
+    "Silver": {
+     "I": 1.25,
+     "II": 1.325,
+     "III": 1.4
+    },
+    "Gold": {
+     "I": 1.475,
+     "II": 1.55,
+     "III": 1.625
+    },
+    "Platinum": {
+     "I": 1.7,
+     "II": 1.783,
+     "III": 1.867
+    },
+    "Emerald": {
+     "I": 1.95,
+     "II": 2.033,
+     "III": 2.117
+    },
+    "Diamond": {
+     "I": 2.2,
+     "II": 2.383,
+     "III": 2.567
+    },
+    "Master": {
+     "I": 2.75,
+     "II": 2.933,
+     "III": 3.117
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.15,
+     "III": 0.3
+    },
+    "Bronze": {
+     "I": 0.45,
+     "II": 0.55,
+     "III": 0.65
+    },
+    "Silver": {
+     "I": 0.75,
+     "II": 0.808,
+     "III": 0.867
+    },
+    "Gold": {
+     "I": 0.925,
+     "II": 0.983,
+     "III": 1.042
+    },
+    "Platinum": {
+     "I": 1.1,
+     "II": 1.175,
+     "III": 1.25
+    },
+    "Emerald": {
+     "I": 1.325,
+     "II": 1.4,
+     "III": 1.475
+    },
+    "Diamond": {
+     "I": 1.55,
+     "II": 1.717,
+     "III": 1.883
+    },
+    "Master": {
+     "I": 2.05,
+     "II": 2.217,
+     "III": 2.383
+    }
+   },
+   "masterCap": {
+    "male": 3.3,
+    "female": 2.55
+   }
+  },
+  {
+   "exercise": "Deadlift",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "barbell_total",
+   "confidence": "High",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.333,
+     "III": 0.667
+    },
+    "Bronze": {
+     "I": 1.0,
+     "II": 1.167,
+     "III": 1.333
+    },
+    "Silver": {
+     "I": 1.5,
+     "II": 1.583,
+     "III": 1.667
+    },
+    "Gold": {
+     "I": 1.75,
+     "II": 1.833,
+     "III": 1.917
+    },
+    "Platinum": {
+     "I": 2.0,
+     "II": 2.083,
+     "III": 2.167
+    },
+    "Emerald": {
+     "I": 2.25,
+     "II": 2.333,
+     "III": 2.417
+    },
+    "Diamond": {
+     "I": 2.5,
+     "II": 2.75,
+     "III": 3.0
+    },
+    "Master": {
+     "I": 3.25,
+     "II": 3.5,
+     "III": 3.75
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.2,
+     "III": 0.4
+    },
+    "Bronze": {
+     "I": 0.6,
+     "II": 0.7,
+     "III": 0.8
+    },
+    "Silver": {
+     "I": 0.9,
+     "II": 0.967,
+     "III": 1.033
+    },
+    "Gold": {
+     "I": 1.1,
+     "II": 1.167,
+     "III": 1.233
+    },
+    "Platinum": {
+     "I": 1.3,
+     "II": 1.383,
+     "III": 1.467
+    },
+    "Emerald": {
+     "I": 1.55,
+     "II": 1.633,
+     "III": 1.717
+    },
+    "Diamond": {
+     "I": 1.8,
+     "II": 2.0,
+     "III": 2.2
+    },
+    "Master": {
+     "I": 2.4,
+     "II": 2.6,
+     "III": 2.8
+    }
+   },
+   "masterCap": {
+    "male": 4.0,
+    "female": 3.0
+   }
+  },
+  {
+   "exercise": "Overhead Press",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "barbell_total",
+   "confidence": "High(M)/Low(F)",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.117,
+     "III": 0.233
+    },
+    "Bronze": {
+     "I": 0.35,
+     "II": 0.417,
+     "III": 0.483
+    },
+    "Silver": {
+     "I": 0.55,
+     "II": 0.592,
+     "III": 0.633
+    },
+    "Gold": {
+     "I": 0.675,
+     "II": 0.717,
+     "III": 0.758
+    },
+    "Platinum": {
+     "I": 0.8,
+     "II": 0.842,
+     "III": 0.883
+    },
+    "Emerald": {
+     "I": 0.925,
+     "II": 0.967,
+     "III": 1.008
+    },
+    "Diamond": {
+     "I": 1.05,
+     "II": 1.15,
+     "III": 1.25
+    },
+    "Master": {
+     "I": 1.35,
+     "II": 1.45,
+     "III": 1.55
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.067,
+     "III": 0.133
+    },
+    "Bronze": {
+     "I": 0.2,
+     "II": 0.25,
+     "III": 0.3
+    },
+    "Silver": {
+     "I": 0.35,
+     "II": 0.375,
+     "III": 0.4
+    },
+    "Gold": {
+     "I": 0.425,
+     "II": 0.45,
+     "III": 0.475
+    },
+    "Platinum": {
+     "I": 0.5,
+     "II": 0.533,
+     "III": 0.567
+    },
+    "Emerald": {
+     "I": 0.6,
+     "II": 0.633,
+     "III": 0.667
+    },
+    "Diamond": {
+     "I": 0.7,
+     "II": 0.767,
+     "III": 0.833
+    },
+    "Master": {
+     "I": 0.9,
+     "II": 0.967,
+     "III": 1.033
+    }
+   },
+   "masterCap": {
+    "male": 1.65,
+    "female": 1.1
+   }
+  },
+  {
+   "exercise": "Dumbbell Lateral Raise",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "per_dumbbell",
+   "confidence": "High",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.023,
+     "III": 0.047
+    },
+    "Bronze": {
+     "I": 0.07,
+     "II": 0.087,
+     "III": 0.103
+    },
+    "Silver": {
+     "I": 0.12,
+     "II": 0.133,
+     "III": 0.147
+    },
+    "Gold": {
+     "I": 0.16,
+     "II": 0.173,
+     "III": 0.187
+    },
+    "Platinum": {
+     "I": 0.2,
+     "II": 0.217,
+     "III": 0.233
+    },
+    "Emerald": {
+     "I": 0.25,
+     "II": 0.267,
+     "III": 0.283
+    },
+    "Diamond": {
+     "I": 0.3,
+     "II": 0.34,
+     "III": 0.38
+    },
+    "Master": {
+     "I": 0.42,
+     "II": 0.46,
+     "III": 0.5
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.017,
+     "III": 0.033
+    },
+    "Bronze": {
+     "I": 0.05,
+     "II": 0.063,
+     "III": 0.077
+    },
+    "Silver": {
+     "I": 0.09,
+     "II": 0.098,
+     "III": 0.107
+    },
+    "Gold": {
+     "I": 0.115,
+     "II": 0.123,
+     "III": 0.132
+    },
+    "Platinum": {
+     "I": 0.14,
+     "II": 0.152,
+     "III": 0.163
+    },
+    "Emerald": {
+     "I": 0.175,
+     "II": 0.187,
+     "III": 0.198
+    },
+    "Diamond": {
+     "I": 0.21,
+     "II": 0.233,
+     "III": 0.257
+    },
+    "Master": {
+     "I": 0.28,
+     "II": 0.303,
+     "III": 0.327
+    }
+   },
+   "masterCap": {
+    "male": 0.54,
+    "female": 0.35
+   }
+  },
+  {
+   "exercise": "Cable Lateral Raise",
+   "aliases": [
+    "Single-Arm Cable Lateral Raise"
+   ],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "per_arm_stack",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.013,
+     "III": 0.027
+    },
+    "Bronze": {
+     "I": 0.04,
+     "II": 0.06,
+     "III": 0.08
+    },
+    "Silver": {
+     "I": 0.1,
+     "II": 0.115,
+     "III": 0.13
+    },
+    "Gold": {
+     "I": 0.145,
+     "II": 0.16,
+     "III": 0.175
+    },
+    "Platinum": {
+     "I": 0.19,
+     "II": 0.213,
+     "III": 0.237
+    },
+    "Emerald": {
+     "I": 0.26,
+     "II": 0.283,
+     "III": 0.307
+    },
+    "Diamond": {
+     "I": 0.33,
+     "II": 0.387,
+     "III": 0.443
+    },
+    "Master": {
+     "I": 0.5,
+     "II": 0.557,
+     "III": 0.613
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.01,
+     "III": 0.02
+    },
+    "Bronze": {
+     "I": 0.03,
+     "II": 0.05,
+     "III": 0.07
+    },
+    "Silver": {
+     "I": 0.09,
+     "II": 0.103,
+     "III": 0.117
+    },
+    "Gold": {
+     "I": 0.13,
+     "II": 0.143,
+     "III": 0.157
+    },
+    "Platinum": {
+     "I": 0.17,
+     "II": 0.187,
+     "III": 0.203
+    },
+    "Emerald": {
+     "I": 0.22,
+     "II": 0.237,
+     "III": 0.253
+    },
+    "Diamond": {
+     "I": 0.27,
+     "II": 0.313,
+     "III": 0.357
+    },
+    "Master": {
+     "I": 0.4,
+     "II": 0.443,
+     "III": 0.487
+    }
+   },
+   "masterCap": {
+    "male": 0.67,
+    "female": 0.53
+   }
+  },
+  {
+   "exercise": "Dumbbell Front Raise",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "per_dumbbell",
+   "confidence": "Low",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.013,
+     "III": 0.027
+    },
+    "Bronze": {
+     "I": 0.04,
+     "II": 0.063,
+     "III": 0.087
+    },
+    "Silver": {
+     "I": 0.11,
+     "II": 0.13,
+     "III": 0.15
+    },
+    "Gold": {
+     "I": 0.17,
+     "II": 0.19,
+     "III": 0.21
+    },
+    "Platinum": {
+     "I": 0.23,
+     "II": 0.257,
+     "III": 0.283
+    },
+    "Emerald": {
+     "I": 0.31,
+     "II": 0.337,
+     "III": 0.363
+    },
+    "Diamond": {
+     "I": 0.39,
+     "II": 0.453,
+     "III": 0.517
+    },
+    "Master": {
+     "I": 0.58,
+     "II": 0.643,
+     "III": 0.707
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.01,
+     "III": 0.02
+    },
+    "Bronze": {
+     "I": 0.03,
+     "II": 0.047,
+     "III": 0.063
+    },
+    "Silver": {
+     "I": 0.08,
+     "II": 0.093,
+     "III": 0.107
+    },
+    "Gold": {
+     "I": 0.12,
+     "II": 0.133,
+     "III": 0.147
+    },
+    "Platinum": {
+     "I": 0.16,
+     "II": 0.177,
+     "III": 0.193
+    },
+    "Emerald": {
+     "I": 0.21,
+     "II": 0.227,
+     "III": 0.243
+    },
+    "Diamond": {
+     "I": 0.26,
+     "II": 0.303,
+     "III": 0.347
+    },
+    "Master": {
+     "I": 0.39,
+     "II": 0.433,
+     "III": 0.477
+    }
+   },
+   "masterCap": {
+    "male": 0.77,
+    "female": 0.52
+   }
+  },
+  {
+   "exercise": "Rear Delt Fly (Dumbbell)",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "per_dumbbell",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.013,
+     "III": 0.027
+    },
+    "Bronze": {
+     "I": 0.04,
+     "II": 0.063,
+     "III": 0.087
+    },
+    "Silver": {
+     "I": 0.11,
+     "II": 0.128,
+     "III": 0.147
+    },
+    "Gold": {
+     "I": 0.165,
+     "II": 0.183,
+     "III": 0.202
+    },
+    "Platinum": {
+     "I": 0.22,
+     "II": 0.243,
+     "III": 0.267
+    },
+    "Emerald": {
+     "I": 0.29,
+     "II": 0.313,
+     "III": 0.337
+    },
+    "Diamond": {
+     "I": 0.36,
+     "II": 0.423,
+     "III": 0.487
+    },
+    "Master": {
+     "I": 0.55,
+     "II": 0.613,
+     "III": 0.677
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.013,
+     "III": 0.027
+    },
+    "Bronze": {
+     "I": 0.04,
+     "II": 0.057,
+     "III": 0.073
+    },
+    "Silver": {
+     "I": 0.09,
+     "II": 0.1,
+     "III": 0.11
+    },
+    "Gold": {
+     "I": 0.12,
+     "II": 0.13,
+     "III": 0.14
+    },
+    "Platinum": {
+     "I": 0.15,
+     "II": 0.163,
+     "III": 0.177
+    },
+    "Emerald": {
+     "I": 0.19,
+     "II": 0.203,
+     "III": 0.217
+    },
+    "Diamond": {
+     "I": 0.23,
+     "II": 0.263,
+     "III": 0.297
+    },
+    "Master": {
+     "I": 0.33,
+     "II": 0.363,
+     "III": 0.397
+    }
+   },
+   "masterCap": {
+    "male": 0.74,
+    "female": 0.43
+   }
+  },
+  {
+   "exercise": "Reverse Pec Deck",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "stack",
+   "confidence": "Low",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.11,
+     "III": 0.22
+    },
+    "Bronze": {
+     "I": 0.33,
+     "II": 0.403,
+     "III": 0.477
+    },
+    "Silver": {
+     "I": 0.55,
+     "II": 0.597,
+     "III": 0.643
+    },
+    "Gold": {
+     "I": 0.69,
+     "II": 0.737,
+     "III": 0.783
+    },
+    "Platinum": {
+     "I": 0.83,
+     "II": 0.883,
+     "III": 0.937
+    },
+    "Emerald": {
+     "I": 0.99,
+     "II": 1.043,
+     "III": 1.097
+    },
+    "Diamond": {
+     "I": 1.15,
+     "II": 1.267,
+     "III": 1.383
+    },
+    "Master": {
+     "I": 1.5,
+     "II": 1.617,
+     "III": 1.733
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.05,
+     "III": 0.1
+    },
+    "Bronze": {
+     "I": 0.15,
+     "II": 0.193,
+     "III": 0.237
+    },
+    "Silver": {
+     "I": 0.28,
+     "II": 0.31,
+     "III": 0.34
+    },
+    "Gold": {
+     "I": 0.37,
+     "II": 0.4,
+     "III": 0.43
+    },
+    "Platinum": {
+     "I": 0.46,
+     "II": 0.497,
+     "III": 0.533
+    },
+    "Emerald": {
+     "I": 0.57,
+     "II": 0.607,
+     "III": 0.643
+    },
+    "Diamond": {
+     "I": 0.68,
+     "II": 0.763,
+     "III": 0.847
+    },
+    "Master": {
+     "I": 0.93,
+     "II": 1.013,
+     "III": 1.097
+    }
+   },
+   "masterCap": {
+    "male": 1.85,
+    "female": 1.18
+   }
+  },
+  {
+   "exercise": "Face Pull",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "stack",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.067,
+     "III": 0.133
+    },
+    "Bronze": {
+     "I": 0.2,
+     "II": 0.25,
+     "III": 0.3
+    },
+    "Silver": {
+     "I": 0.35,
+     "II": 0.392,
+     "III": 0.433
+    },
+    "Gold": {
+     "I": 0.475,
+     "II": 0.517,
+     "III": 0.558
+    },
+    "Platinum": {
+     "I": 0.6,
+     "II": 0.65,
+     "III": 0.7
+    },
+    "Emerald": {
+     "I": 0.75,
+     "II": 0.8,
+     "III": 0.85
+    },
+    "Diamond": {
+     "I": 0.9,
+     "II": 1.017,
+     "III": 1.133
+    },
+    "Master": {
+     "I": 1.25,
+     "II": 1.367,
+     "III": 1.483
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.05,
+     "III": 0.1
+    },
+    "Bronze": {
+     "I": 0.15,
+     "II": 0.2,
+     "III": 0.25
+    },
+    "Silver": {
+     "I": 0.3,
+     "II": 0.333,
+     "III": 0.367
+    },
+    "Gold": {
+     "I": 0.4,
+     "II": 0.433,
+     "III": 0.467
+    },
+    "Platinum": {
+     "I": 0.5,
+     "II": 0.542,
+     "III": 0.583
+    },
+    "Emerald": {
+     "I": 0.625,
+     "II": 0.667,
+     "III": 0.708
+    },
+    "Diamond": {
+     "I": 0.75,
+     "II": 0.85,
+     "III": 0.95
+    },
+    "Master": {
+     "I": 1.05,
+     "II": 1.15,
+     "III": 1.25
+    }
+   },
+   "masterCap": {
+    "male": 1.6,
+    "female": 1.35
+   }
+  },
+  {
+   "exercise": "Upright Row",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "total",
+   "confidence": "Low",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.087,
+     "III": 0.173
+    },
+    "Bronze": {
+     "I": 0.26,
+     "II": 0.337,
+     "III": 0.413
+    },
+    "Silver": {
+     "I": 0.49,
+     "II": 0.543,
+     "III": 0.597
+    },
+    "Gold": {
+     "I": 0.65,
+     "II": 0.703,
+     "III": 0.757
+    },
+    "Platinum": {
+     "I": 0.81,
+     "II": 0.873,
+     "III": 0.937
+    },
+    "Emerald": {
+     "I": 1.0,
+     "II": 1.063,
+     "III": 1.127
+    },
+    "Diamond": {
+     "I": 1.19,
+     "II": 1.34,
+     "III": 1.49
+    },
+    "Master": {
+     "I": 1.64,
+     "II": 1.79,
+     "III": 1.94
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.05,
+     "III": 0.1
+    },
+    "Bronze": {
+     "I": 0.15,
+     "II": 0.203,
+     "III": 0.257
+    },
+    "Silver": {
+     "I": 0.31,
+     "II": 0.348,
+     "III": 0.387
+    },
+    "Gold": {
+     "I": 0.425,
+     "II": 0.463,
+     "III": 0.502
+    },
+    "Platinum": {
+     "I": 0.54,
+     "II": 0.588,
+     "III": 0.637
+    },
+    "Emerald": {
+     "I": 0.685,
+     "II": 0.733,
+     "III": 0.782
+    },
+    "Diamond": {
+     "I": 0.83,
+     "II": 0.943,
+     "III": 1.057
+    },
+    "Master": {
+     "I": 1.17,
+     "II": 1.283,
+     "III": 1.397
+    }
+   },
+   "masterCap": {
+    "male": 2.09,
+    "female": 1.51
+   }
+  },
+  {
+   "exercise": "Barbell Shrug",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "barbell_total",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.2,
+     "III": 0.4
+    },
+    "Bronze": {
+     "I": 0.6,
+     "II": 0.75,
+     "III": 0.9
+    },
+    "Silver": {
+     "I": 1.05,
+     "II": 1.15,
+     "III": 1.25
+    },
+    "Gold": {
+     "I": 1.35,
+     "II": 1.45,
+     "III": 1.55
+    },
+    "Platinum": {
+     "I": 1.65,
+     "II": 1.767,
+     "III": 1.883
+    },
+    "Emerald": {
+     "I": 2.0,
+     "II": 2.117,
+     "III": 2.233
+    },
+    "Diamond": {
+     "I": 2.35,
+     "II": 2.617,
+     "III": 2.883
+    },
+    "Master": {
+     "I": 3.15,
+     "II": 3.417,
+     "III": 3.683
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.093,
+     "III": 0.187
+    },
+    "Bronze": {
+     "I": 0.28,
+     "II": 0.38,
+     "III": 0.48
+    },
+    "Silver": {
+     "I": 0.58,
+     "II": 0.655,
+     "III": 0.73
+    },
+    "Gold": {
+     "I": 0.805,
+     "II": 0.88,
+     "III": 0.955
+    },
+    "Platinum": {
+     "I": 1.03,
+     "II": 1.123,
+     "III": 1.217
+    },
+    "Emerald": {
+     "I": 1.31,
+     "II": 1.403,
+     "III": 1.497
+    },
+    "Diamond": {
+     "I": 1.59,
+     "II": 1.81,
+     "III": 2.03
+    },
+    "Master": {
+     "I": 2.25,
+     "II": 2.47,
+     "III": 2.69
+    }
+   },
+   "masterCap": {
+    "male": 3.95,
+    "female": 2.91
+   }
+  },
+  {
+   "exercise": "Dumbbell Shrug",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "per_dumbbell",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.06,
+     "III": 0.12
+    },
+    "Bronze": {
+     "I": 0.18,
+     "II": 0.233,
+     "III": 0.287
+    },
+    "Silver": {
+     "I": 0.34,
+     "II": 0.375,
+     "III": 0.41
+    },
+    "Gold": {
+     "I": 0.445,
+     "II": 0.48,
+     "III": 0.515
+    },
+    "Platinum": {
+     "I": 0.55,
+     "II": 0.593,
+     "III": 0.637
+    },
+    "Emerald": {
+     "I": 0.68,
+     "II": 0.723,
+     "III": 0.767
+    },
+    "Diamond": {
+     "I": 0.81,
+     "II": 0.907,
+     "III": 1.003
+    },
+    "Master": {
+     "I": 1.1,
+     "II": 1.197,
+     "III": 1.293
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.033,
+     "III": 0.067
+    },
+    "Bronze": {
+     "I": 0.1,
+     "II": 0.137,
+     "III": 0.173
+    },
+    "Silver": {
+     "I": 0.21,
+     "II": 0.238,
+     "III": 0.267
+    },
+    "Gold": {
+     "I": 0.295,
+     "II": 0.323,
+     "III": 0.352
+    },
+    "Platinum": {
+     "I": 0.38,
+     "II": 0.415,
+     "III": 0.45
+    },
+    "Emerald": {
+     "I": 0.485,
+     "II": 0.52,
+     "III": 0.555
+    },
+    "Diamond": {
+     "I": 0.59,
+     "II": 0.67,
+     "III": 0.75
+    },
+    "Master": {
+     "I": 0.83,
+     "II": 0.91,
+     "III": 0.99
+    }
+   },
+   "masterCap": {
+    "male": 1.39,
+    "female": 1.07
+   }
+  },
+  {
+   "exercise": "Barbell Curl",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "barbell_total",
+   "confidence": "High",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.083,
+     "III": 0.167
+    },
+    "Bronze": {
+     "I": 0.25,
+     "II": 0.3,
+     "III": 0.35
+    },
+    "Silver": {
+     "I": 0.4,
+     "II": 0.433,
+     "III": 0.467
+    },
+    "Gold": {
+     "I": 0.5,
+     "II": 0.533,
+     "III": 0.567
+    },
+    "Platinum": {
+     "I": 0.6,
+     "II": 0.633,
+     "III": 0.667
+    },
+    "Emerald": {
+     "I": 0.7,
+     "II": 0.733,
+     "III": 0.767
+    },
+    "Diamond": {
+     "I": 0.8,
+     "II": 0.883,
+     "III": 0.967
+    },
+    "Master": {
+     "I": 1.05,
+     "II": 1.133,
+     "III": 1.217
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.033,
+     "III": 0.067
+    },
+    "Bronze": {
+     "I": 0.1,
+     "II": 0.15,
+     "III": 0.2
+    },
+    "Silver": {
+     "I": 0.25,
+     "II": 0.275,
+     "III": 0.3
+    },
+    "Gold": {
+     "I": 0.325,
+     "II": 0.35,
+     "III": 0.375
+    },
+    "Platinum": {
+     "I": 0.4,
+     "II": 0.425,
+     "III": 0.45
+    },
+    "Emerald": {
+     "I": 0.475,
+     "II": 0.5,
+     "III": 0.525
+    },
+    "Diamond": {
+     "I": 0.55,
+     "II": 0.617,
+     "III": 0.683
+    },
+    "Master": {
+     "I": 0.75,
+     "II": 0.817,
+     "III": 0.883
+    }
+   },
+   "masterCap": {
+    "male": 1.3,
+    "female": 0.95
+   }
+  },
+  {
+   "exercise": "EZ-Bar Curl",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "bar_total",
+   "confidence": "High(M)/Medium(F)",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.1,
+     "III": 0.2
+    },
+    "Bronze": {
+     "I": 0.3,
+     "II": 0.333,
+     "III": 0.367
+    },
+    "Silver": {
+     "I": 0.4,
+     "II": 0.433,
+     "III": 0.467
+    },
+    "Gold": {
+     "I": 0.5,
+     "II": 0.533,
+     "III": 0.567
+    },
+    "Platinum": {
+     "I": 0.6,
+     "II": 0.633,
+     "III": 0.667
+    },
+    "Emerald": {
+     "I": 0.7,
+     "II": 0.733,
+     "III": 0.767
+    },
+    "Diamond": {
+     "I": 0.8,
+     "II": 0.867,
+     "III": 0.933
+    },
+    "Master": {
+     "I": 1.0,
+     "II": 1.067,
+     "III": 1.133
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.067,
+     "III": 0.133
+    },
+    "Bronze": {
+     "I": 0.2,
+     "II": 0.233,
+     "III": 0.267
+    },
+    "Silver": {
+     "I": 0.3,
+     "II": 0.317,
+     "III": 0.333
+    },
+    "Gold": {
+     "I": 0.35,
+     "II": 0.367,
+     "III": 0.383
+    },
+    "Platinum": {
+     "I": 0.4,
+     "II": 0.425,
+     "III": 0.45
+    },
+    "Emerald": {
+     "I": 0.475,
+     "II": 0.5,
+     "III": 0.525
+    },
+    "Diamond": {
+     "I": 0.55,
+     "II": 0.617,
+     "III": 0.683
+    },
+    "Master": {
+     "I": 0.75,
+     "II": 0.817,
+     "III": 0.883
+    }
+   },
+   "masterCap": {
+    "male": 1.2,
+    "female": 0.95
+   }
+  },
+  {
+   "exercise": "Dumbbell Curl",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "per_dumbbell",
+   "confidence": "High",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.033,
+     "III": 0.067
+    },
+    "Bronze": {
+     "I": 0.1,
+     "II": 0.117,
+     "III": 0.133
+    },
+    "Silver": {
+     "I": 0.15,
+     "II": 0.175,
+     "III": 0.2
+    },
+    "Gold": {
+     "I": 0.225,
+     "II": 0.25,
+     "III": 0.275
+    },
+    "Platinum": {
+     "I": 0.3,
+     "II": 0.317,
+     "III": 0.333
+    },
+    "Emerald": {
+     "I": 0.35,
+     "II": 0.367,
+     "III": 0.383
+    },
+    "Diamond": {
+     "I": 0.4,
+     "II": 0.45,
+     "III": 0.5
+    },
+    "Master": {
+     "I": 0.55,
+     "II": 0.6,
+     "III": 0.65
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.017,
+     "III": 0.033
+    },
+    "Bronze": {
+     "I": 0.05,
+     "II": 0.067,
+     "III": 0.083
+    },
+    "Silver": {
+     "I": 0.1,
+     "II": 0.117,
+     "III": 0.133
+    },
+    "Gold": {
+     "I": 0.15,
+     "II": 0.167,
+     "III": 0.183
+    },
+    "Platinum": {
+     "I": 0.2,
+     "II": 0.217,
+     "III": 0.233
+    },
+    "Emerald": {
+     "I": 0.25,
+     "II": 0.267,
+     "III": 0.283
+    },
+    "Diamond": {
+     "I": 0.3,
+     "II": 0.333,
+     "III": 0.367
+    },
+    "Master": {
+     "I": 0.4,
+     "II": 0.433,
+     "III": 0.467
+    }
+   },
+   "masterCap": {
+    "male": 0.7,
+    "female": 0.5
+   }
+  },
+  {
+   "exercise": "Hammer Curl",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "per_dumbbell",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.04,
+     "III": 0.08
+    },
+    "Bronze": {
+     "I": 0.12,
+     "II": 0.143,
+     "III": 0.167
+    },
+    "Silver": {
+     "I": 0.19,
+     "II": 0.207,
+     "III": 0.223
+    },
+    "Gold": {
+     "I": 0.24,
+     "II": 0.257,
+     "III": 0.273
+    },
+    "Platinum": {
+     "I": 0.29,
+     "II": 0.312,
+     "III": 0.333
+    },
+    "Emerald": {
+     "I": 0.355,
+     "II": 0.377,
+     "III": 0.398
+    },
+    "Diamond": {
+     "I": 0.42,
+     "II": 0.463,
+     "III": 0.507
+    },
+    "Master": {
+     "I": 0.55,
+     "II": 0.593,
+     "III": 0.637
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.027,
+     "III": 0.053
+    },
+    "Bronze": {
+     "I": 0.08,
+     "II": 0.093,
+     "III": 0.107
+    },
+    "Silver": {
+     "I": 0.12,
+     "II": 0.132,
+     "III": 0.143
+    },
+    "Gold": {
+     "I": 0.155,
+     "II": 0.167,
+     "III": 0.178
+    },
+    "Platinum": {
+     "I": 0.19,
+     "II": 0.203,
+     "III": 0.217
+    },
+    "Emerald": {
+     "I": 0.23,
+     "II": 0.243,
+     "III": 0.257
+    },
+    "Diamond": {
+     "I": 0.27,
+     "II": 0.3,
+     "III": 0.33
+    },
+    "Master": {
+     "I": 0.36,
+     "II": 0.39,
+     "III": 0.42
+    }
+   },
+   "masterCap": {
+    "male": 0.68,
+    "female": 0.45
+   }
+  },
+  {
+   "exercise": "Preacher Curl",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "bar_total",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.08,
+     "III": 0.16
+    },
+    "Bronze": {
+     "I": 0.24,
+     "II": 0.287,
+     "III": 0.333
+    },
+    "Silver": {
+     "I": 0.38,
+     "II": 0.41,
+     "III": 0.44
+    },
+    "Gold": {
+     "I": 0.47,
+     "II": 0.5,
+     "III": 0.53
+    },
+    "Platinum": {
+     "I": 0.56,
+     "II": 0.597,
+     "III": 0.633
+    },
+    "Emerald": {
+     "I": 0.67,
+     "II": 0.707,
+     "III": 0.743
+    },
+    "Diamond": {
+     "I": 0.78,
+     "II": 0.86,
+     "III": 0.94
+    },
+    "Master": {
+     "I": 1.02,
+     "II": 1.1,
+     "III": 1.18
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.043,
+     "III": 0.087
+    },
+    "Bronze": {
+     "I": 0.13,
+     "II": 0.167,
+     "III": 0.203
+    },
+    "Silver": {
+     "I": 0.24,
+     "II": 0.263,
+     "III": 0.287
+    },
+    "Gold": {
+     "I": 0.31,
+     "II": 0.333,
+     "III": 0.357
+    },
+    "Platinum": {
+     "I": 0.38,
+     "II": 0.41,
+     "III": 0.44
+    },
+    "Emerald": {
+     "I": 0.47,
+     "II": 0.5,
+     "III": 0.53
+    },
+    "Diamond": {
+     "I": 0.56,
+     "II": 0.623,
+     "III": 0.687
+    },
+    "Master": {
+     "I": 0.75,
+     "II": 0.813,
+     "III": 0.877
+    }
+   },
+   "masterCap": {
+    "male": 1.26,
+    "female": 0.94
+   }
+  },
+  {
+   "exercise": "Incline Dumbbell Curl",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "per_dumbbell",
+   "confidence": "High(M)/Medium(F)",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.033,
+     "III": 0.067
+    },
+    "Bronze": {
+     "I": 0.1,
+     "II": 0.117,
+     "III": 0.133
+    },
+    "Silver": {
+     "I": 0.15,
+     "II": 0.167,
+     "III": 0.183
+    },
+    "Gold": {
+     "I": 0.2,
+     "II": 0.217,
+     "III": 0.233
+    },
+    "Platinum": {
+     "I": 0.25,
+     "II": 0.267,
+     "III": 0.283
+    },
+    "Emerald": {
+     "I": 0.3,
+     "II": 0.317,
+     "III": 0.333
+    },
+    "Diamond": {
+     "I": 0.35,
+     "II": 0.383,
+     "III": 0.417
+    },
+    "Master": {
+     "I": 0.45,
+     "II": 0.483,
+     "III": 0.517
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.023,
+     "III": 0.047
+    },
+    "Bronze": {
+     "I": 0.07,
+     "II": 0.087,
+     "III": 0.103
+    },
+    "Silver": {
+     "I": 0.12,
+     "II": 0.13,
+     "III": 0.14
+    },
+    "Gold": {
+     "I": 0.15,
+     "II": 0.16,
+     "III": 0.17
+    },
+    "Platinum": {
+     "I": 0.18,
+     "II": 0.19,
+     "III": 0.2
+    },
+    "Emerald": {
+     "I": 0.21,
+     "II": 0.22,
+     "III": 0.23
+    },
+    "Diamond": {
+     "I": 0.24,
+     "II": 0.26,
+     "III": 0.28
+    },
+    "Master": {
+     "I": 0.3,
+     "II": 0.32,
+     "III": 0.34
+    }
+   },
+   "masterCap": {
+    "male": 0.55,
+    "female": 0.36
+   }
+  },
+  {
+   "exercise": "Concentration Curl",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "per_dumbbell",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.033,
+     "III": 0.067
+    },
+    "Bronze": {
+     "I": 0.1,
+     "II": 0.133,
+     "III": 0.167
+    },
+    "Silver": {
+     "I": 0.2,
+     "II": 0.208,
+     "III": 0.217
+    },
+    "Gold": {
+     "I": 0.225,
+     "II": 0.233,
+     "III": 0.242
+    },
+    "Platinum": {
+     "I": 0.25,
+     "II": 0.275,
+     "III": 0.3
+    },
+    "Emerald": {
+     "I": 0.325,
+     "II": 0.35,
+     "III": 0.375
+    },
+    "Diamond": {
+     "I": 0.4,
+     "II": 0.433,
+     "III": 0.467
+    },
+    "Master": {
+     "I": 0.5,
+     "II": 0.533,
+     "III": 0.567
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.033,
+     "III": 0.067
+    },
+    "Bronze": {
+     "I": 0.1,
+     "II": 0.117,
+     "III": 0.133
+    },
+    "Silver": {
+     "I": 0.15,
+     "II": 0.158,
+     "III": 0.167
+    },
+    "Gold": {
+     "I": 0.175,
+     "II": 0.183,
+     "III": 0.192
+    },
+    "Platinum": {
+     "I": 0.2,
+     "II": 0.208,
+     "III": 0.217
+    },
+    "Emerald": {
+     "I": 0.225,
+     "II": 0.233,
+     "III": 0.242
+    },
+    "Diamond": {
+     "I": 0.25,
+     "II": 0.283,
+     "III": 0.317
+    },
+    "Master": {
+     "I": 0.35,
+     "II": 0.383,
+     "III": 0.417
+    }
+   },
+   "masterCap": {
+    "male": 0.6,
+    "female": 0.45
+   }
+  },
+  {
+   "exercise": "Cable Curl",
+   "aliases": [
+    "Cable Bicep Curl"
+   ],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "stack",
+   "confidence": "Low",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.057,
+     "III": 0.113
+    },
+    "Bronze": {
+     "I": 0.17,
+     "II": 0.24,
+     "III": 0.31
+    },
+    "Silver": {
+     "I": 0.38,
+     "II": 0.427,
+     "III": 0.473
+    },
+    "Gold": {
+     "I": 0.52,
+     "II": 0.567,
+     "III": 0.613
+    },
+    "Platinum": {
+     "I": 0.66,
+     "II": 0.725,
+     "III": 0.79
+    },
+    "Emerald": {
+     "I": 0.855,
+     "II": 0.92,
+     "III": 0.985
+    },
+    "Diamond": {
+     "I": 1.05,
+     "II": 1.197,
+     "III": 1.343
+    },
+    "Master": {
+     "I": 1.49,
+     "II": 1.637,
+     "III": 1.783
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.03,
+     "III": 0.06
+    },
+    "Bronze": {
+     "I": 0.09,
+     "II": 0.13,
+     "III": 0.17
+    },
+    "Silver": {
+     "I": 0.21,
+     "II": 0.243,
+     "III": 0.277
+    },
+    "Gold": {
+     "I": 0.31,
+     "II": 0.343,
+     "III": 0.377
+    },
+    "Platinum": {
+     "I": 0.41,
+     "II": 0.453,
+     "III": 0.497
+    },
+    "Emerald": {
+     "I": 0.54,
+     "II": 0.583,
+     "III": 0.627
+    },
+    "Diamond": {
+     "I": 0.67,
+     "II": 0.77,
+     "III": 0.87
+    },
+    "Master": {
+     "I": 0.97,
+     "II": 1.07,
+     "III": 1.17
+    }
+   },
+   "masterCap": {
+    "male": 1.93,
+    "female": 1.27
+   }
+  },
+  {
+   "exercise": "Tricep Pushdown (Bar)",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "stack",
+   "confidence": "Medium(M)/Low(F)",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.083,
+     "III": 0.167
+    },
+    "Bronze": {
+     "I": 0.25,
+     "II": 0.317,
+     "III": 0.383
+    },
+    "Silver": {
+     "I": 0.45,
+     "II": 0.492,
+     "III": 0.533
+    },
+    "Gold": {
+     "I": 0.575,
+     "II": 0.617,
+     "III": 0.658
+    },
+    "Platinum": {
+     "I": 0.7,
+     "II": 0.758,
+     "III": 0.817
+    },
+    "Emerald": {
+     "I": 0.875,
+     "II": 0.933,
+     "III": 0.992
+    },
+    "Diamond": {
+     "I": 1.05,
+     "II": 1.167,
+     "III": 1.283
+    },
+    "Master": {
+     "I": 1.4,
+     "II": 1.517,
+     "III": 1.633
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.05,
+     "III": 0.1
+    },
+    "Bronze": {
+     "I": 0.15,
+     "II": 0.183,
+     "III": 0.217
+    },
+    "Silver": {
+     "I": 0.25,
+     "II": 0.283,
+     "III": 0.317
+    },
+    "Gold": {
+     "I": 0.35,
+     "II": 0.383,
+     "III": 0.417
+    },
+    "Platinum": {
+     "I": 0.45,
+     "II": 0.483,
+     "III": 0.517
+    },
+    "Emerald": {
+     "I": 0.55,
+     "II": 0.583,
+     "III": 0.617
+    },
+    "Diamond": {
+     "I": 0.65,
+     "II": 0.733,
+     "III": 0.817
+    },
+    "Master": {
+     "I": 0.9,
+     "II": 0.983,
+     "III": 1.067
+    }
+   },
+   "masterCap": {
+    "male": 1.75,
+    "female": 1.15
+   }
+  },
+  {
+   "exercise": "Tricep Pushdown (Rope)",
+   "aliases": [
+    "Tricep Rope Pushdown"
+   ],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "stack",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.067,
+     "III": 0.133
+    },
+    "Bronze": {
+     "I": 0.2,
+     "II": 0.25,
+     "III": 0.3
+    },
+    "Silver": {
+     "I": 0.35,
+     "II": 0.392,
+     "III": 0.433
+    },
+    "Gold": {
+     "I": 0.475,
+     "II": 0.517,
+     "III": 0.558
+    },
+    "Platinum": {
+     "I": 0.6,
+     "II": 0.642,
+     "III": 0.683
+    },
+    "Emerald": {
+     "I": 0.725,
+     "II": 0.767,
+     "III": 0.808
+    },
+    "Diamond": {
+     "I": 0.85,
+     "II": 0.95,
+     "III": 1.05
+    },
+    "Master": {
+     "I": 1.15,
+     "II": 1.25,
+     "III": 1.35
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.05,
+     "III": 0.1
+    },
+    "Bronze": {
+     "I": 0.15,
+     "II": 0.183,
+     "III": 0.217
+    },
+    "Silver": {
+     "I": 0.25,
+     "II": 0.275,
+     "III": 0.3
+    },
+    "Gold": {
+     "I": 0.325,
+     "II": 0.35,
+     "III": 0.375
+    },
+    "Platinum": {
+     "I": 0.4,
+     "II": 0.433,
+     "III": 0.467
+    },
+    "Emerald": {
+     "I": 0.5,
+     "II": 0.533,
+     "III": 0.567
+    },
+    "Diamond": {
+     "I": 0.6,
+     "II": 0.667,
+     "III": 0.733
+    },
+    "Master": {
+     "I": 0.8,
+     "II": 0.867,
+     "III": 0.933
+    }
+   },
+   "masterCap": {
+    "male": 1.45,
+    "female": 1.0
+   }
+  },
+  {
+   "exercise": "Overhead Cable Tricep Extension",
+   "aliases": [
+    "Cable Overhead Tricep Extension"
+   ],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "stack",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.05,
+     "III": 0.1
+    },
+    "Bronze": {
+     "I": 0.15,
+     "II": 0.203,
+     "III": 0.257
+    },
+    "Silver": {
+     "I": 0.31,
+     "II": 0.347,
+     "III": 0.383
+    },
+    "Gold": {
+     "I": 0.42,
+     "II": 0.457,
+     "III": 0.493
+    },
+    "Platinum": {
+     "I": 0.53,
+     "II": 0.577,
+     "III": 0.623
+    },
+    "Emerald": {
+     "I": 0.67,
+     "II": 0.717,
+     "III": 0.763
+    },
+    "Diamond": {
+     "I": 0.81,
+     "II": 0.913,
+     "III": 1.017
+    },
+    "Master": {
+     "I": 1.12,
+     "II": 1.223,
+     "III": 1.327
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.03,
+     "III": 0.06
+    },
+    "Bronze": {
+     "I": 0.09,
+     "II": 0.123,
+     "III": 0.157
+    },
+    "Silver": {
+     "I": 0.19,
+     "II": 0.213,
+     "III": 0.237
+    },
+    "Gold": {
+     "I": 0.26,
+     "II": 0.283,
+     "III": 0.307
+    },
+    "Platinum": {
+     "I": 0.33,
+     "II": 0.36,
+     "III": 0.39
+    },
+    "Emerald": {
+     "I": 0.42,
+     "II": 0.45,
+     "III": 0.48
+    },
+    "Diamond": {
+     "I": 0.51,
+     "II": 0.58,
+     "III": 0.65
+    },
+    "Master": {
+     "I": 0.72,
+     "II": 0.79,
+     "III": 0.86
+    }
+   },
+   "masterCap": {
+    "male": 1.43,
+    "female": 0.93
+   }
+  },
+  {
+   "exercise": "Dumbbell Overhead Tricep Extension",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "single_dumbbell_two_hands",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.02,
+     "III": 0.04
+    },
+    "Bronze": {
+     "I": 0.06,
+     "II": 0.09,
+     "III": 0.12
+    },
+    "Silver": {
+     "I": 0.15,
+     "II": 0.168,
+     "III": 0.187
+    },
+    "Gold": {
+     "I": 0.205,
+     "II": 0.223,
+     "III": 0.242
+    },
+    "Platinum": {
+     "I": 0.26,
+     "II": 0.287,
+     "III": 0.313
+    },
+    "Emerald": {
+     "I": 0.34,
+     "II": 0.367,
+     "III": 0.393
+    },
+    "Diamond": {
+     "I": 0.42,
+     "II": 0.483,
+     "III": 0.547
+    },
+    "Master": {
+     "I": 0.61,
+     "II": 0.673,
+     "III": 0.737
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.017,
+     "III": 0.033
+    },
+    "Bronze": {
+     "I": 0.05,
+     "II": 0.067,
+     "III": 0.083
+    },
+    "Silver": {
+     "I": 0.1,
+     "II": 0.113,
+     "III": 0.127
+    },
+    "Gold": {
+     "I": 0.14,
+     "II": 0.153,
+     "III": 0.167
+    },
+    "Platinum": {
+     "I": 0.18,
+     "II": 0.195,
+     "III": 0.21
+    },
+    "Emerald": {
+     "I": 0.225,
+     "II": 0.24,
+     "III": 0.255
+    },
+    "Diamond": {
+     "I": 0.27,
+     "II": 0.307,
+     "III": 0.343
+    },
+    "Master": {
+     "I": 0.38,
+     "II": 0.417,
+     "III": 0.453
+    }
+   },
+   "masterCap": {
+    "male": 0.8,
+    "female": 0.49
+   }
+  },
+  {
+   "exercise": "Skull Crusher",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "bar_total",
+   "confidence": "High",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.067,
+     "III": 0.133
+    },
+    "Bronze": {
+     "I": 0.2,
+     "II": 0.25,
+     "III": 0.3
+    },
+    "Silver": {
+     "I": 0.35,
+     "II": 0.383,
+     "III": 0.417
+    },
+    "Gold": {
+     "I": 0.45,
+     "II": 0.483,
+     "III": 0.517
+    },
+    "Platinum": {
+     "I": 0.55,
+     "II": 0.583,
+     "III": 0.617
+    },
+    "Emerald": {
+     "I": 0.65,
+     "II": 0.683,
+     "III": 0.717
+    },
+    "Diamond": {
+     "I": 0.75,
+     "II": 0.833,
+     "III": 0.917
+    },
+    "Master": {
+     "I": 1.0,
+     "II": 1.083,
+     "III": 1.167
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.033,
+     "III": 0.067
+    },
+    "Bronze": {
+     "I": 0.1,
+     "II": 0.133,
+     "III": 0.167
+    },
+    "Silver": {
+     "I": 0.2,
+     "II": 0.217,
+     "III": 0.233
+    },
+    "Gold": {
+     "I": 0.25,
+     "II": 0.267,
+     "III": 0.283
+    },
+    "Platinum": {
+     "I": 0.3,
+     "II": 0.333,
+     "III": 0.367
+    },
+    "Emerald": {
+     "I": 0.4,
+     "II": 0.433,
+     "III": 0.467
+    },
+    "Diamond": {
+     "I": 0.5,
+     "II": 0.55,
+     "III": 0.6
+    },
+    "Master": {
+     "I": 0.65,
+     "II": 0.7,
+     "III": 0.75
+    }
+   },
+   "masterCap": {
+    "male": 1.25,
+    "female": 0.8
+   }
+  },
+  {
+   "exercise": "Lying Dumbbell Tricep Extension",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "per_dumbbell",
+   "confidence": "High(M)/Medium(F)",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.017,
+     "III": 0.033
+    },
+    "Bronze": {
+     "I": 0.05,
+     "II": 0.083,
+     "III": 0.117
+    },
+    "Silver": {
+     "I": 0.15,
+     "II": 0.167,
+     "III": 0.183
+    },
+    "Gold": {
+     "I": 0.2,
+     "II": 0.217,
+     "III": 0.233
+    },
+    "Platinum": {
+     "I": 0.25,
+     "II": 0.275,
+     "III": 0.3
+    },
+    "Emerald": {
+     "I": 0.325,
+     "II": 0.35,
+     "III": 0.375
+    },
+    "Diamond": {
+     "I": 0.4,
+     "II": 0.45,
+     "III": 0.5
+    },
+    "Master": {
+     "I": 0.55,
+     "II": 0.6,
+     "III": 0.65
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.017,
+     "III": 0.033
+    },
+    "Bronze": {
+     "I": 0.05,
+     "II": 0.067,
+     "III": 0.083
+    },
+    "Silver": {
+     "I": 0.1,
+     "II": 0.117,
+     "III": 0.133
+    },
+    "Gold": {
+     "I": 0.15,
+     "II": 0.167,
+     "III": 0.183
+    },
+    "Platinum": {
+     "I": 0.2,
+     "II": 0.225,
+     "III": 0.25
+    },
+    "Emerald": {
+     "I": 0.275,
+     "II": 0.3,
+     "III": 0.325
+    },
+    "Diamond": {
+     "I": 0.35,
+     "II": 0.4,
+     "III": 0.45
+    },
+    "Master": {
+     "I": 0.5,
+     "II": 0.55,
+     "III": 0.6
+    }
+   },
+   "masterCap": {
+    "male": 0.7,
+    "female": 0.65
+   }
+  },
+  {
+   "exercise": "Dumbbell Kickback",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "per_dumbbell",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.017,
+     "III": 0.033
+    },
+    "Bronze": {
+     "I": 0.05,
+     "II": 0.073,
+     "III": 0.097
+    },
+    "Silver": {
+     "I": 0.12,
+     "II": 0.137,
+     "III": 0.153
+    },
+    "Gold": {
+     "I": 0.17,
+     "II": 0.187,
+     "III": 0.203
+    },
+    "Platinum": {
+     "I": 0.22,
+     "II": 0.243,
+     "III": 0.267
+    },
+    "Emerald": {
+     "I": 0.29,
+     "II": 0.313,
+     "III": 0.337
+    },
+    "Diamond": {
+     "I": 0.36,
+     "II": 0.413,
+     "III": 0.467
+    },
+    "Master": {
+     "I": 0.52,
+     "II": 0.573,
+     "III": 0.627
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.02,
+     "III": 0.04
+    },
+    "Bronze": {
+     "I": 0.06,
+     "II": 0.073,
+     "III": 0.087
+    },
+    "Silver": {
+     "I": 0.1,
+     "II": 0.108,
+     "III": 0.117
+    },
+    "Gold": {
+     "I": 0.125,
+     "II": 0.133,
+     "III": 0.142
+    },
+    "Platinum": {
+     "I": 0.15,
+     "II": 0.163,
+     "III": 0.177
+    },
+    "Emerald": {
+     "I": 0.19,
+     "II": 0.203,
+     "III": 0.217
+    },
+    "Diamond": {
+     "I": 0.23,
+     "II": 0.253,
+     "III": 0.277
+    },
+    "Master": {
+     "I": 0.3,
+     "II": 0.323,
+     "III": 0.347
+    }
+   },
+   "masterCap": {
+    "male": 0.68,
+    "female": 0.37
+   }
+  },
+  {
+   "exercise": "Close-Grip Bench Press",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "barbell_total",
+   "confidence": "High(M)/Medium(F)",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.167,
+     "III": 0.333
+    },
+    "Bronze": {
+     "I": 0.5,
+     "II": 0.583,
+     "III": 0.667
+    },
+    "Silver": {
+     "I": 0.75,
+     "II": 0.833,
+     "III": 0.917
+    },
+    "Gold": {
+     "I": 1.0,
+     "II": 1.083,
+     "III": 1.167
+    },
+    "Platinum": {
+     "I": 1.25,
+     "II": 1.292,
+     "III": 1.333
+    },
+    "Emerald": {
+     "I": 1.375,
+     "II": 1.417,
+     "III": 1.458
+    },
+    "Diamond": {
+     "I": 1.5,
+     "II": 1.667,
+     "III": 1.833
+    },
+    "Master": {
+     "I": 2.0,
+     "II": 2.167,
+     "III": 2.333
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.1,
+     "III": 0.2
+    },
+    "Bronze": {
+     "I": 0.3,
+     "II": 0.367,
+     "III": 0.433
+    },
+    "Silver": {
+     "I": 0.5,
+     "II": 0.542,
+     "III": 0.583
+    },
+    "Gold": {
+     "I": 0.625,
+     "II": 0.667,
+     "III": 0.708
+    },
+    "Platinum": {
+     "I": 0.75,
+     "II": 0.8,
+     "III": 0.85
+    },
+    "Emerald": {
+     "I": 0.9,
+     "II": 0.95,
+     "III": 1.0
+    },
+    "Diamond": {
+     "I": 1.05,
+     "II": 1.15,
+     "III": 1.25
+    },
+    "Master": {
+     "I": 1.35,
+     "II": 1.45,
+     "III": 1.55
+    }
+   },
+   "masterCap": {
+    "male": 2.5,
+    "female": 1.65
+   }
+  },
+  {
+   "exercise": "Dumbbell Fly",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "per_dumbbell",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.03,
+     "III": 0.06
+    },
+    "Bronze": {
+     "I": 0.09,
+     "II": 0.12,
+     "III": 0.15
+    },
+    "Silver": {
+     "I": 0.18,
+     "II": 0.198,
+     "III": 0.217
+    },
+    "Gold": {
+     "I": 0.235,
+     "II": 0.253,
+     "III": 0.272
+    },
+    "Platinum": {
+     "I": 0.29,
+     "II": 0.317,
+     "III": 0.343
+    },
+    "Emerald": {
+     "I": 0.37,
+     "II": 0.397,
+     "III": 0.423
+    },
+    "Diamond": {
+     "I": 0.45,
+     "II": 0.507,
+     "III": 0.563
+    },
+    "Master": {
+     "I": 0.62,
+     "II": 0.677,
+     "III": 0.733
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.02,
+     "III": 0.04
+    },
+    "Bronze": {
+     "I": 0.06,
+     "II": 0.077,
+     "III": 0.093
+    },
+    "Silver": {
+     "I": 0.11,
+     "II": 0.122,
+     "III": 0.133
+    },
+    "Gold": {
+     "I": 0.145,
+     "II": 0.157,
+     "III": 0.168
+    },
+    "Platinum": {
+     "I": 0.18,
+     "II": 0.195,
+     "III": 0.21
+    },
+    "Emerald": {
+     "I": 0.225,
+     "II": 0.24,
+     "III": 0.255
+    },
+    "Diamond": {
+     "I": 0.27,
+     "II": 0.303,
+     "III": 0.337
+    },
+    "Master": {
+     "I": 0.37,
+     "II": 0.403,
+     "III": 0.437
+    }
+   },
+   "masterCap": {
+    "male": 0.79,
+    "female": 0.47
+   }
+  },
+  {
+   "exercise": "Cable Fly",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "stack",
+   "confidence": "Low",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.03,
+     "III": 0.06
+    },
+    "Bronze": {
+     "I": 0.09,
+     "II": 0.137,
+     "III": 0.183
+    },
+    "Silver": {
+     "I": 0.23,
+     "II": 0.267,
+     "III": 0.303
+    },
+    "Gold": {
+     "I": 0.34,
+     "II": 0.377,
+     "III": 0.413
+    },
+    "Platinum": {
+     "I": 0.45,
+     "II": 0.498,
+     "III": 0.547
+    },
+    "Emerald": {
+     "I": 0.595,
+     "II": 0.643,
+     "III": 0.692
+    },
+    "Diamond": {
+     "I": 0.74,
+     "II": 0.857,
+     "III": 0.973
+    },
+    "Master": {
+     "I": 1.09,
+     "II": 1.207,
+     "III": 1.323
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.02,
+     "III": 0.04
+    },
+    "Bronze": {
+     "I": 0.06,
+     "II": 0.087,
+     "III": 0.113
+    },
+    "Silver": {
+     "I": 0.14,
+     "II": 0.163,
+     "III": 0.187
+    },
+    "Gold": {
+     "I": 0.21,
+     "II": 0.233,
+     "III": 0.257
+    },
+    "Platinum": {
+     "I": 0.28,
+     "II": 0.312,
+     "III": 0.343
+    },
+    "Emerald": {
+     "I": 0.375,
+     "II": 0.407,
+     "III": 0.438
+    },
+    "Diamond": {
+     "I": 0.47,
+     "II": 0.543,
+     "III": 0.617
+    },
+    "Master": {
+     "I": 0.69,
+     "II": 0.763,
+     "III": 0.837
+    }
+   },
+   "masterCap": {
+    "male": 1.44,
+    "female": 0.91
+   }
+  },
+  {
+   "exercise": "Pec Deck",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "stack",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.16,
+     "III": 0.32
+    },
+    "Bronze": {
+     "I": 0.48,
+     "II": 0.57,
+     "III": 0.66
+    },
+    "Silver": {
+     "I": 0.75,
+     "II": 0.81,
+     "III": 0.87
+    },
+    "Gold": {
+     "I": 0.93,
+     "II": 0.99,
+     "III": 1.05
+    },
+    "Platinum": {
+     "I": 1.11,
+     "II": 1.18,
+     "III": 1.25
+    },
+    "Emerald": {
+     "I": 1.32,
+     "II": 1.39,
+     "III": 1.46
+    },
+    "Diamond": {
+     "I": 1.53,
+     "II": 1.683,
+     "III": 1.837
+    },
+    "Master": {
+     "I": 1.99,
+     "II": 2.143,
+     "III": 2.297
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.067,
+     "III": 0.133
+    },
+    "Bronze": {
+     "I": 0.2,
+     "II": 0.257,
+     "III": 0.313
+    },
+    "Silver": {
+     "I": 0.37,
+     "II": 0.41,
+     "III": 0.45
+    },
+    "Gold": {
+     "I": 0.49,
+     "II": 0.53,
+     "III": 0.57
+    },
+    "Platinum": {
+     "I": 0.61,
+     "II": 0.658,
+     "III": 0.707
+    },
+    "Emerald": {
+     "I": 0.755,
+     "II": 0.803,
+     "III": 0.852
+    },
+    "Diamond": {
+     "I": 0.9,
+     "II": 1.007,
+     "III": 1.113
+    },
+    "Master": {
+     "I": 1.22,
+     "II": 1.327,
+     "III": 1.433
+    }
+   },
+   "masterCap": {
+    "male": 2.45,
+    "female": 1.54
+   }
+  },
+  {
+   "exercise": "Dumbbell Pullover",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "single_dumbbell",
+   "confidence": "Low",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.053,
+     "III": 0.107
+    },
+    "Bronze": {
+     "I": 0.16,
+     "II": 0.2,
+     "III": 0.24
+    },
+    "Silver": {
+     "I": 0.28,
+     "II": 0.308,
+     "III": 0.337
+    },
+    "Gold": {
+     "I": 0.365,
+     "II": 0.393,
+     "III": 0.422
+    },
+    "Platinum": {
+     "I": 0.45,
+     "II": 0.485,
+     "III": 0.52
+    },
+    "Emerald": {
+     "I": 0.555,
+     "II": 0.59,
+     "III": 0.625
+    },
+    "Diamond": {
+     "I": 0.66,
+     "II": 0.743,
+     "III": 0.827
+    },
+    "Master": {
+     "I": 0.91,
+     "II": 0.993,
+     "III": 1.077
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.033,
+     "III": 0.067
+    },
+    "Bronze": {
+     "I": 0.1,
+     "II": 0.127,
+     "III": 0.153
+    },
+    "Silver": {
+     "I": 0.18,
+     "II": 0.2,
+     "III": 0.22
+    },
+    "Gold": {
+     "I": 0.24,
+     "II": 0.26,
+     "III": 0.28
+    },
+    "Platinum": {
+     "I": 0.3,
+     "II": 0.327,
+     "III": 0.353
+    },
+    "Emerald": {
+     "I": 0.38,
+     "II": 0.407,
+     "III": 0.433
+    },
+    "Diamond": {
+     "I": 0.46,
+     "II": 0.52,
+     "III": 0.58
+    },
+    "Master": {
+     "I": 0.64,
+     "II": 0.7,
+     "III": 0.76
+    }
+   },
+   "masterCap": {
+    "male": 1.16,
+    "female": 0.82
+   }
+  },
+  {
+   "exercise": "Leg Extension",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "stack",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.2,
+     "III": 0.4
+    },
+    "Bronze": {
+     "I": 0.6,
+     "II": 0.7,
+     "III": 0.8
+    },
+    "Silver": {
+     "I": 0.9,
+     "II": 0.958,
+     "III": 1.017
+    },
+    "Gold": {
+     "I": 1.075,
+     "II": 1.133,
+     "III": 1.192
+    },
+    "Platinum": {
+     "I": 1.25,
+     "II": 1.333,
+     "III": 1.417
+    },
+    "Emerald": {
+     "I": 1.5,
+     "II": 1.583,
+     "III": 1.667
+    },
+    "Diamond": {
+     "I": 1.75,
+     "II": 1.917,
+     "III": 2.083
+    },
+    "Master": {
+     "I": 2.25,
+     "II": 2.417,
+     "III": 2.583
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.1,
+     "III": 0.2
+    },
+    "Bronze": {
+     "I": 0.3,
+     "II": 0.383,
+     "III": 0.467
+    },
+    "Silver": {
+     "I": 0.55,
+     "II": 0.608,
+     "III": 0.667
+    },
+    "Gold": {
+     "I": 0.725,
+     "II": 0.783,
+     "III": 0.842
+    },
+    "Platinum": {
+     "I": 0.9,
+     "II": 0.967,
+     "III": 1.033
+    },
+    "Emerald": {
+     "I": 1.1,
+     "II": 1.167,
+     "III": 1.233
+    },
+    "Diamond": {
+     "I": 1.3,
+     "II": 1.467,
+     "III": 1.633
+    },
+    "Master": {
+     "I": 1.8,
+     "II": 1.967,
+     "III": 2.133
+    }
+   },
+   "masterCap": {
+    "male": 2.75,
+    "female": 2.3
+   }
+  },
+  {
+   "exercise": "Lying Leg Curl",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "stack",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.113,
+     "III": 0.227
+    },
+    "Bronze": {
+     "I": 0.34,
+     "II": 0.41,
+     "III": 0.48
+    },
+    "Silver": {
+     "I": 0.55,
+     "II": 0.595,
+     "III": 0.64
+    },
+    "Gold": {
+     "I": 0.685,
+     "II": 0.73,
+     "III": 0.775
+    },
+    "Platinum": {
+     "I": 0.82,
+     "II": 0.875,
+     "III": 0.93
+    },
+    "Emerald": {
+     "I": 0.985,
+     "II": 1.04,
+     "III": 1.095
+    },
+    "Diamond": {
+     "I": 1.15,
+     "II": 1.267,
+     "III": 1.383
+    },
+    "Master": {
+     "I": 1.5,
+     "II": 1.617,
+     "III": 1.733
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.077,
+     "III": 0.153
+    },
+    "Bronze": {
+     "I": 0.23,
+     "II": 0.28,
+     "III": 0.33
+    },
+    "Silver": {
+     "I": 0.38,
+     "II": 0.412,
+     "III": 0.443
+    },
+    "Gold": {
+     "I": 0.475,
+     "II": 0.507,
+     "III": 0.538
+    },
+    "Platinum": {
+     "I": 0.57,
+     "II": 0.608,
+     "III": 0.647
+    },
+    "Emerald": {
+     "I": 0.685,
+     "II": 0.723,
+     "III": 0.762
+    },
+    "Diamond": {
+     "I": 0.8,
+     "II": 0.887,
+     "III": 0.973
+    },
+    "Master": {
+     "I": 1.06,
+     "II": 1.147,
+     "III": 1.233
+    }
+   },
+   "masterCap": {
+    "male": 1.85,
+    "female": 1.32
+   }
+  },
+  {
+   "exercise": "Seated Leg Curl",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "stack",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.16,
+     "III": 0.32
+    },
+    "Bronze": {
+     "I": 0.48,
+     "II": 0.563,
+     "III": 0.647
+    },
+    "Silver": {
+     "I": 0.73,
+     "II": 0.78,
+     "III": 0.83
+    },
+    "Gold": {
+     "I": 0.88,
+     "II": 0.93,
+     "III": 0.98
+    },
+    "Platinum": {
+     "I": 1.03,
+     "II": 1.092,
+     "III": 1.153
+    },
+    "Emerald": {
+     "I": 1.215,
+     "II": 1.277,
+     "III": 1.338
+    },
+    "Diamond": {
+     "I": 1.4,
+     "II": 1.533,
+     "III": 1.667
+    },
+    "Master": {
+     "I": 1.8,
+     "II": 1.933,
+     "III": 2.067
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.1,
+     "III": 0.2
+    },
+    "Bronze": {
+     "I": 0.3,
+     "II": 0.363,
+     "III": 0.427
+    },
+    "Silver": {
+     "I": 0.49,
+     "II": 0.532,
+     "III": 0.573
+    },
+    "Gold": {
+     "I": 0.615,
+     "II": 0.657,
+     "III": 0.698
+    },
+    "Platinum": {
+     "I": 0.74,
+     "II": 0.792,
+     "III": 0.843
+    },
+    "Emerald": {
+     "I": 0.895,
+     "II": 0.947,
+     "III": 0.998
+    },
+    "Diamond": {
+     "I": 1.05,
+     "II": 1.163,
+     "III": 1.277
+    },
+    "Master": {
+     "I": 1.39,
+     "II": 1.503,
+     "III": 1.617
+    }
+   },
+   "masterCap": {
+    "male": 2.2,
+    "female": 1.73
+   }
+  },
+  {
+   "exercise": "Standing Calf Raise",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "machine_load",
+   "confidence": "Low",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.187,
+     "III": 0.373
+    },
+    "Bronze": {
+     "I": 0.56,
+     "II": 0.727,
+     "III": 0.893
+    },
+    "Silver": {
+     "I": 1.06,
+     "II": 1.18,
+     "III": 1.3
+    },
+    "Gold": {
+     "I": 1.42,
+     "II": 1.54,
+     "III": 1.66
+    },
+    "Platinum": {
+     "I": 1.78,
+     "II": 1.927,
+     "III": 2.073
+    },
+    "Emerald": {
+     "I": 2.22,
+     "II": 2.367,
+     "III": 2.513
+    },
+    "Diamond": {
+     "I": 2.66,
+     "II": 3.0,
+     "III": 3.34
+    },
+    "Master": {
+     "I": 3.68,
+     "II": 4.02,
+     "III": 4.36
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.113,
+     "III": 0.227
+    },
+    "Bronze": {
+     "I": 0.34,
+     "II": 0.473,
+     "III": 0.607
+    },
+    "Silver": {
+     "I": 0.74,
+     "II": 0.84,
+     "III": 0.94
+    },
+    "Gold": {
+     "I": 1.04,
+     "II": 1.14,
+     "III": 1.24
+    },
+    "Platinum": {
+     "I": 1.34,
+     "II": 1.47,
+     "III": 1.6
+    },
+    "Emerald": {
+     "I": 1.73,
+     "II": 1.86,
+     "III": 1.99
+    },
+    "Diamond": {
+     "I": 2.12,
+     "II": 2.423,
+     "III": 2.727
+    },
+    "Master": {
+     "I": 3.03,
+     "II": 3.333,
+     "III": 3.637
+    }
+   },
+   "masterCap": {
+    "male": 4.7,
+    "female": 3.94
+   }
+  },
+  {
+   "exercise": "Seated Calf Raise",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "plates_loaded",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.12,
+     "III": 0.24
+    },
+    "Bronze": {
+     "I": 0.36,
+     "II": 0.473,
+     "III": 0.587
+    },
+    "Silver": {
+     "I": 0.7,
+     "II": 0.78,
+     "III": 0.86
+    },
+    "Gold": {
+     "I": 0.94,
+     "II": 1.02,
+     "III": 1.1
+    },
+    "Platinum": {
+     "I": 1.18,
+     "II": 1.28,
+     "III": 1.38
+    },
+    "Emerald": {
+     "I": 1.48,
+     "II": 1.58,
+     "III": 1.68
+    },
+    "Diamond": {
+     "I": 1.78,
+     "II": 2.007,
+     "III": 2.233
+    },
+    "Master": {
+     "I": 2.46,
+     "II": 2.687,
+     "III": 2.913
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.077,
+     "III": 0.153
+    },
+    "Bronze": {
+     "I": 0.23,
+     "II": 0.333,
+     "III": 0.437
+    },
+    "Silver": {
+     "I": 0.54,
+     "II": 0.618,
+     "III": 0.697
+    },
+    "Gold": {
+     "I": 0.775,
+     "II": 0.853,
+     "III": 0.932
+    },
+    "Platinum": {
+     "I": 1.01,
+     "II": 1.112,
+     "III": 1.213
+    },
+    "Emerald": {
+     "I": 1.315,
+     "II": 1.417,
+     "III": 1.518
+    },
+    "Diamond": {
+     "I": 1.62,
+     "II": 1.86,
+     "III": 2.1
+    },
+    "Master": {
+     "I": 2.34,
+     "II": 2.58,
+     "III": 2.82
+    }
+   },
+   "masterCap": {
+    "male": 3.14,
+    "female": 3.06
+   }
+  },
+  {
+   "exercise": "Hip Thrust",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "barbell_total",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.233,
+     "III": 0.467
+    },
+    "Bronze": {
+     "I": 0.7,
+     "II": 0.867,
+     "III": 1.033
+    },
+    "Silver": {
+     "I": 1.2,
+     "II": 1.308,
+     "III": 1.417
+    },
+    "Gold": {
+     "I": 1.525,
+     "II": 1.633,
+     "III": 1.742
+    },
+    "Platinum": {
+     "I": 1.85,
+     "II": 1.983,
+     "III": 2.117
+    },
+    "Emerald": {
+     "I": 2.25,
+     "II": 2.383,
+     "III": 2.517
+    },
+    "Diamond": {
+     "I": 2.65,
+     "II": 2.95,
+     "III": 3.25
+    },
+    "Master": {
+     "I": 3.55,
+     "II": 3.85,
+     "III": 4.15
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.167,
+     "III": 0.333
+    },
+    "Bronze": {
+     "I": 0.5,
+     "II": 0.667,
+     "III": 0.833
+    },
+    "Silver": {
+     "I": 1.0,
+     "II": 1.125,
+     "III": 1.25
+    },
+    "Gold": {
+     "I": 1.375,
+     "II": 1.5,
+     "III": 1.625
+    },
+    "Platinum": {
+     "I": 1.75,
+     "II": 1.875,
+     "III": 2.0
+    },
+    "Emerald": {
+     "I": 2.125,
+     "II": 2.25,
+     "III": 2.375
+    },
+    "Diamond": {
+     "I": 2.5,
+     "II": 2.75,
+     "III": 3.0
+    },
+    "Master": {
+     "I": 3.25,
+     "II": 3.5,
+     "III": 3.75
+    }
+   },
+   "masterCap": {
+    "male": 4.45,
+    "female": 4.0
+   }
+  },
+  {
+   "exercise": "Glute Bridge",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "barbell_total",
+   "confidence": "Low",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.233,
+     "III": 0.467
+    },
+    "Bronze": {
+     "I": 0.7,
+     "II": 0.867,
+     "III": 1.033
+    },
+    "Silver": {
+     "I": 1.2,
+     "II": 1.308,
+     "III": 1.417
+    },
+    "Gold": {
+     "I": 1.525,
+     "II": 1.633,
+     "III": 1.742
+    },
+    "Platinum": {
+     "I": 1.85,
+     "II": 1.983,
+     "III": 2.117
+    },
+    "Emerald": {
+     "I": 2.25,
+     "II": 2.383,
+     "III": 2.517
+    },
+    "Diamond": {
+     "I": 2.65,
+     "II": 2.95,
+     "III": 3.25
+    },
+    "Master": {
+     "I": 3.55,
+     "II": 3.85,
+     "III": 4.15
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.167,
+     "III": 0.333
+    },
+    "Bronze": {
+     "I": 0.5,
+     "II": 0.667,
+     "III": 0.833
+    },
+    "Silver": {
+     "I": 1.0,
+     "II": 1.125,
+     "III": 1.25
+    },
+    "Gold": {
+     "I": 1.375,
+     "II": 1.5,
+     "III": 1.625
+    },
+    "Platinum": {
+     "I": 1.75,
+     "II": 1.875,
+     "III": 2.0
+    },
+    "Emerald": {
+     "I": 2.125,
+     "II": 2.25,
+     "III": 2.375
+    },
+    "Diamond": {
+     "I": 2.5,
+     "II": 2.75,
+     "III": 3.0
+    },
+    "Master": {
+     "I": 3.25,
+     "II": 3.5,
+     "III": 3.75
+    }
+   },
+   "masterCap": {
+    "male": 4.45,
+    "female": 4.0
+   }
+  },
+  {
+   "exercise": "Hip Abduction Machine",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "stack",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.16,
+     "III": 0.32
+    },
+    "Bronze": {
+     "I": 0.48,
+     "II": 0.58,
+     "III": 0.68
+    },
+    "Silver": {
+     "I": 0.78,
+     "II": 0.847,
+     "III": 0.913
+    },
+    "Gold": {
+     "I": 0.98,
+     "II": 1.047,
+     "III": 1.113
+    },
+    "Platinum": {
+     "I": 1.18,
+     "II": 1.262,
+     "III": 1.343
+    },
+    "Emerald": {
+     "I": 1.425,
+     "II": 1.507,
+     "III": 1.588
+    },
+    "Diamond": {
+     "I": 1.67,
+     "II": 1.85,
+     "III": 2.03
+    },
+    "Master": {
+     "I": 2.21,
+     "II": 2.39,
+     "III": 2.57
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.143,
+     "III": 0.287
+    },
+    "Bronze": {
+     "I": 0.43,
+     "II": 0.527,
+     "III": 0.623
+    },
+    "Silver": {
+     "I": 0.72,
+     "II": 0.785,
+     "III": 0.85
+    },
+    "Gold": {
+     "I": 0.915,
+     "II": 0.98,
+     "III": 1.045
+    },
+    "Platinum": {
+     "I": 1.11,
+     "II": 1.188,
+     "III": 1.267
+    },
+    "Emerald": {
+     "I": 1.345,
+     "II": 1.423,
+     "III": 1.502
+    },
+    "Diamond": {
+     "I": 1.58,
+     "II": 1.757,
+     "III": 1.933
+    },
+    "Master": {
+     "I": 2.11,
+     "II": 2.287,
+     "III": 2.463
+    }
+   },
+   "masterCap": {
+    "male": 2.75,
+    "female": 2.64
+   }
+  },
+  {
+   "exercise": "Hip Adduction Machine",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "stack",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.163,
+     "III": 0.327
+    },
+    "Bronze": {
+     "I": 0.49,
+     "II": 0.603,
+     "III": 0.717
+    },
+    "Silver": {
+     "I": 0.83,
+     "II": 0.905,
+     "III": 0.98
+    },
+    "Gold": {
+     "I": 1.055,
+     "II": 1.13,
+     "III": 1.205
+    },
+    "Platinum": {
+     "I": 1.28,
+     "II": 1.373,
+     "III": 1.467
+    },
+    "Emerald": {
+     "I": 1.56,
+     "II": 1.653,
+     "III": 1.747
+    },
+    "Diamond": {
+     "I": 1.84,
+     "II": 2.047,
+     "III": 2.253
+    },
+    "Master": {
+     "I": 2.46,
+     "II": 2.667,
+     "III": 2.873
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.117,
+     "III": 0.233
+    },
+    "Bronze": {
+     "I": 0.35,
+     "II": 0.443,
+     "III": 0.537
+    },
+    "Silver": {
+     "I": 0.63,
+     "II": 0.693,
+     "III": 0.757
+    },
+    "Gold": {
+     "I": 0.82,
+     "II": 0.883,
+     "III": 0.947
+    },
+    "Platinum": {
+     "I": 1.01,
+     "II": 1.09,
+     "III": 1.17
+    },
+    "Emerald": {
+     "I": 1.25,
+     "II": 1.33,
+     "III": 1.41
+    },
+    "Diamond": {
+     "I": 1.49,
+     "II": 1.667,
+     "III": 1.843
+    },
+    "Master": {
+     "I": 2.02,
+     "II": 2.197,
+     "III": 2.373
+    }
+   },
+   "masterCap": {
+    "male": 3.08,
+    "female": 2.55
+   }
+  },
+  {
+   "exercise": "Cable Glute Kickback",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "per_leg_stack",
+   "confidence": "Low",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.02,
+     "III": 0.04
+    },
+    "Bronze": {
+     "I": 0.06,
+     "II": 0.083,
+     "III": 0.107
+    },
+    "Silver": {
+     "I": 0.13,
+     "II": 0.145,
+     "III": 0.16
+    },
+    "Gold": {
+     "I": 0.175,
+     "II": 0.19,
+     "III": 0.205
+    },
+    "Platinum": {
+     "I": 0.22,
+     "II": 0.238,
+     "III": 0.257
+    },
+    "Emerald": {
+     "I": 0.275,
+     "II": 0.293,
+     "III": 0.312
+    },
+    "Diamond": {
+     "I": 0.33,
+     "II": 0.37,
+     "III": 0.41
+    },
+    "Master": {
+     "I": 0.45,
+     "II": 0.49,
+     "III": 0.53
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.017,
+     "III": 0.033
+    },
+    "Bronze": {
+     "I": 0.05,
+     "II": 0.07,
+     "III": 0.09
+    },
+    "Silver": {
+     "I": 0.11,
+     "II": 0.123,
+     "III": 0.137
+    },
+    "Gold": {
+     "I": 0.15,
+     "II": 0.163,
+     "III": 0.177
+    },
+    "Platinum": {
+     "I": 0.19,
+     "II": 0.207,
+     "III": 0.223
+    },
+    "Emerald": {
+     "I": 0.24,
+     "II": 0.257,
+     "III": 0.273
+    },
+    "Diamond": {
+     "I": 0.29,
+     "II": 0.327,
+     "III": 0.363
+    },
+    "Master": {
+     "I": 0.4,
+     "II": 0.437,
+     "III": 0.473
+    }
+   },
+   "masterCap": {
+    "male": 0.57,
+    "female": 0.51
+   }
+  },
+  {
+   "exercise": "Lat Pulldown",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "stack",
+   "confidence": "High(M)/Medium(F)",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.2,
+     "III": 0.4
+    },
+    "Bronze": {
+     "I": 0.6,
+     "II": 0.667,
+     "III": 0.733
+    },
+    "Silver": {
+     "I": 0.8,
+     "II": 0.842,
+     "III": 0.883
+    },
+    "Gold": {
+     "I": 0.925,
+     "II": 0.967,
+     "III": 1.008
+    },
+    "Platinum": {
+     "I": 1.05,
+     "II": 1.1,
+     "III": 1.15
+    },
+    "Emerald": {
+     "I": 1.2,
+     "II": 1.25,
+     "III": 1.3
+    },
+    "Diamond": {
+     "I": 1.35,
+     "II": 1.45,
+     "III": 1.55
+    },
+    "Master": {
+     "I": 1.65,
+     "II": 1.75,
+     "III": 1.85
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.117,
+     "III": 0.233
+    },
+    "Bronze": {
+     "I": 0.35,
+     "II": 0.4,
+     "III": 0.45
+    },
+    "Silver": {
+     "I": 0.5,
+     "II": 0.533,
+     "III": 0.567
+    },
+    "Gold": {
+     "I": 0.6,
+     "II": 0.633,
+     "III": 0.667
+    },
+    "Platinum": {
+     "I": 0.7,
+     "II": 0.742,
+     "III": 0.783
+    },
+    "Emerald": {
+     "I": 0.825,
+     "II": 0.867,
+     "III": 0.908
+    },
+    "Diamond": {
+     "I": 0.95,
+     "II": 1.05,
+     "III": 1.15
+    },
+    "Master": {
+     "I": 1.25,
+     "II": 1.35,
+     "III": 1.45
+    }
+   },
+   "masterCap": {
+    "male": 1.95,
+    "female": 1.55
+   }
+  },
+  {
+   "exercise": "Seated Cable Row",
+   "aliases": [
+    "Seated Cable Row (Bar)",
+    "Seated Cable Row (V-Handle)"
+   ],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "stack",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.18,
+     "III": 0.36
+    },
+    "Bronze": {
+     "I": 0.54,
+     "II": 0.62,
+     "III": 0.7
+    },
+    "Silver": {
+     "I": 0.78,
+     "II": 0.832,
+     "III": 0.883
+    },
+    "Gold": {
+     "I": 0.935,
+     "II": 0.987,
+     "III": 1.038
+    },
+    "Platinum": {
+     "I": 1.09,
+     "II": 1.15,
+     "III": 1.21
+    },
+    "Emerald": {
+     "I": 1.27,
+     "II": 1.33,
+     "III": 1.39
+    },
+    "Diamond": {
+     "I": 1.45,
+     "II": 1.58,
+     "III": 1.71
+    },
+    "Master": {
+     "I": 1.84,
+     "II": 1.97,
+     "III": 2.1
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.107,
+     "III": 0.213
+    },
+    "Bronze": {
+     "I": 0.32,
+     "II": 0.38,
+     "III": 0.44
+    },
+    "Silver": {
+     "I": 0.5,
+     "II": 0.537,
+     "III": 0.573
+    },
+    "Gold": {
+     "I": 0.61,
+     "II": 0.647,
+     "III": 0.683
+    },
+    "Platinum": {
+     "I": 0.72,
+     "II": 0.765,
+     "III": 0.81
+    },
+    "Emerald": {
+     "I": 0.855,
+     "II": 0.9,
+     "III": 0.945
+    },
+    "Diamond": {
+     "I": 0.99,
+     "II": 1.087,
+     "III": 1.183
+    },
+    "Master": {
+     "I": 1.28,
+     "II": 1.377,
+     "III": 1.473
+    }
+   },
+   "masterCap": {
+    "male": 2.23,
+    "female": 1.57
+   }
+  },
+  {
+   "exercise": "Straight-Arm Pulldown",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "stack",
+   "confidence": "Low",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.077,
+     "III": 0.153
+    },
+    "Bronze": {
+     "I": 0.23,
+     "II": 0.293,
+     "III": 0.357
+    },
+    "Silver": {
+     "I": 0.42,
+     "II": 0.463,
+     "III": 0.507
+    },
+    "Gold": {
+     "I": 0.55,
+     "II": 0.593,
+     "III": 0.637
+    },
+    "Platinum": {
+     "I": 0.68,
+     "II": 0.733,
+     "III": 0.787
+    },
+    "Emerald": {
+     "I": 0.84,
+     "II": 0.893,
+     "III": 0.947
+    },
+    "Diamond": {
+     "I": 1.0,
+     "II": 1.12,
+     "III": 1.24
+    },
+    "Master": {
+     "I": 1.36,
+     "II": 1.48,
+     "III": 1.6
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.057,
+     "III": 0.113
+    },
+    "Bronze": {
+     "I": 0.17,
+     "II": 0.21,
+     "III": 0.25
+    },
+    "Silver": {
+     "I": 0.29,
+     "II": 0.32,
+     "III": 0.35
+    },
+    "Gold": {
+     "I": 0.38,
+     "II": 0.41,
+     "III": 0.44
+    },
+    "Platinum": {
+     "I": 0.47,
+     "II": 0.505,
+     "III": 0.54
+    },
+    "Emerald": {
+     "I": 0.575,
+     "II": 0.61,
+     "III": 0.645
+    },
+    "Diamond": {
+     "I": 0.68,
+     "II": 0.757,
+     "III": 0.833
+    },
+    "Master": {
+     "I": 0.91,
+     "II": 0.987,
+     "III": 1.063
+    }
+   },
+   "masterCap": {
+    "male": 1.72,
+    "female": 1.14
+   }
+  },
+  {
+   "exercise": "Back Extension (Weighted)",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "added_load",
+   "confidence": "Low",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.017,
+     "III": 0.033
+    },
+    "Bronze": {
+     "I": 0.05,
+     "II": 0.083,
+     "III": 0.117
+    },
+    "Silver": {
+     "I": 0.15,
+     "II": 0.175,
+     "III": 0.2
+    },
+    "Gold": {
+     "I": 0.225,
+     "II": 0.25,
+     "III": 0.275
+    },
+    "Platinum": {
+     "I": 0.3,
+     "II": 0.333,
+     "III": 0.367
+    },
+    "Emerald": {
+     "I": 0.4,
+     "II": 0.433,
+     "III": 0.467
+    },
+    "Diamond": {
+     "I": 0.5,
+     "II": 0.583,
+     "III": 0.667
+    },
+    "Master": {
+     "I": 0.75,
+     "II": 0.833,
+     "III": 0.917
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.01,
+     "III": 0.02
+    },
+    "Bronze": {
+     "I": 0.03,
+     "II": 0.053,
+     "III": 0.077
+    },
+    "Silver": {
+     "I": 0.1,
+     "II": 0.117,
+     "III": 0.133
+    },
+    "Gold": {
+     "I": 0.15,
+     "II": 0.167,
+     "III": 0.183
+    },
+    "Platinum": {
+     "I": 0.2,
+     "II": 0.225,
+     "III": 0.25
+    },
+    "Emerald": {
+     "I": 0.275,
+     "II": 0.3,
+     "III": 0.325
+    },
+    "Diamond": {
+     "I": 0.35,
+     "II": 0.417,
+     "III": 0.483
+    },
+    "Master": {
+     "I": 0.55,
+     "II": 0.617,
+     "III": 0.683
+    }
+   },
+   "masterCap": {
+    "male": 1.0,
+    "female": 0.75
+   }
+  },
+  {
+   "exercise": "Dumbbell Wrist Curl",
+   "aliases": [
+    "Palm-Up Wrist Curl (Dumbbell)"
+   ],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "per_dumbbell",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.033,
+     "III": 0.067
+    },
+    "Bronze": {
+     "I": 0.1,
+     "II": 0.133,
+     "III": 0.167
+    },
+    "Silver": {
+     "I": 0.2,
+     "II": 0.225,
+     "III": 0.25
+    },
+    "Gold": {
+     "I": 0.275,
+     "II": 0.3,
+     "III": 0.325
+    },
+    "Platinum": {
+     "I": 0.35,
+     "II": 0.383,
+     "III": 0.417
+    },
+    "Emerald": {
+     "I": 0.45,
+     "II": 0.483,
+     "III": 0.517
+    },
+    "Diamond": {
+     "I": 0.55,
+     "II": 0.617,
+     "III": 0.683
+    },
+    "Master": {
+     "I": 0.75,
+     "II": 0.817,
+     "III": 0.883
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.017,
+     "III": 0.033
+    },
+    "Bronze": {
+     "I": 0.05,
+     "II": 0.073,
+     "III": 0.097
+    },
+    "Silver": {
+     "I": 0.12,
+     "II": 0.142,
+     "III": 0.163
+    },
+    "Gold": {
+     "I": 0.185,
+     "II": 0.207,
+     "III": 0.228
+    },
+    "Platinum": {
+     "I": 0.25,
+     "II": 0.275,
+     "III": 0.3
+    },
+    "Emerald": {
+     "I": 0.325,
+     "II": 0.35,
+     "III": 0.375
+    },
+    "Diamond": {
+     "I": 0.4,
+     "II": 0.467,
+     "III": 0.533
+    },
+    "Master": {
+     "I": 0.6,
+     "II": 0.667,
+     "III": 0.733
+    }
+   },
+   "masterCap": {
+    "male": 0.95,
+    "female": 0.8
+   }
+  },
+  {
+   "exercise": "Barbell Wrist Curl",
+   "aliases": [
+    "Palm-Up Wrist Curl (Barbell)"
+   ],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "barbell_total",
+   "confidence": "Low",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.047,
+     "III": 0.093
+    },
+    "Bronze": {
+     "I": 0.14,
+     "II": 0.187,
+     "III": 0.233
+    },
+    "Silver": {
+     "I": 0.28,
+     "II": 0.315,
+     "III": 0.35
+    },
+    "Gold": {
+     "I": 0.385,
+     "II": 0.42,
+     "III": 0.455
+    },
+    "Platinum": {
+     "I": 0.49,
+     "II": 0.537,
+     "III": 0.583
+    },
+    "Emerald": {
+     "I": 0.63,
+     "II": 0.677,
+     "III": 0.723
+    },
+    "Diamond": {
+     "I": 0.77,
+     "II": 0.863,
+     "III": 0.957
+    },
+    "Master": {
+     "I": 1.05,
+     "II": 1.143,
+     "III": 1.237
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.023,
+     "III": 0.047
+    },
+    "Bronze": {
+     "I": 0.07,
+     "II": 0.103,
+     "III": 0.137
+    },
+    "Silver": {
+     "I": 0.17,
+     "II": 0.2,
+     "III": 0.23
+    },
+    "Gold": {
+     "I": 0.26,
+     "II": 0.29,
+     "III": 0.32
+    },
+    "Platinum": {
+     "I": 0.35,
+     "II": 0.385,
+     "III": 0.42
+    },
+    "Emerald": {
+     "I": 0.455,
+     "II": 0.49,
+     "III": 0.525
+    },
+    "Diamond": {
+     "I": 0.56,
+     "II": 0.653,
+     "III": 0.747
+    },
+    "Master": {
+     "I": 0.84,
+     "II": 0.933,
+     "III": 1.027
+    }
+   },
+   "masterCap": {
+    "male": 1.33,
+    "female": 1.12
+   }
+  },
+  {
+   "exercise": "Reverse Wrist Curl",
+   "aliases": [
+    "Palm-Down Wrist Curl"
+   ],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "per_dumbbell",
+   "confidence": "Medium(M)/Low(F)",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.017,
+     "III": 0.033
+    },
+    "Bronze": {
+     "I": 0.05,
+     "II": 0.067,
+     "III": 0.083
+    },
+    "Silver": {
+     "I": 0.1,
+     "II": 0.117,
+     "III": 0.133
+    },
+    "Gold": {
+     "I": 0.15,
+     "II": 0.167,
+     "III": 0.183
+    },
+    "Platinum": {
+     "I": 0.2,
+     "II": 0.225,
+     "III": 0.25
+    },
+    "Emerald": {
+     "I": 0.275,
+     "II": 0.3,
+     "III": 0.325
+    },
+    "Diamond": {
+     "I": 0.35,
+     "II": 0.417,
+     "III": 0.483
+    },
+    "Master": {
+     "I": 0.55,
+     "II": 0.617,
+     "III": 0.683
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.013,
+     "III": 0.027
+    },
+    "Bronze": {
+     "I": 0.04,
+     "II": 0.06,
+     "III": 0.08
+    },
+    "Silver": {
+     "I": 0.1,
+     "II": 0.117,
+     "III": 0.133
+    },
+    "Gold": {
+     "I": 0.15,
+     "II": 0.167,
+     "III": 0.183
+    },
+    "Platinum": {
+     "I": 0.2,
+     "II": 0.22,
+     "III": 0.24
+    },
+    "Emerald": {
+     "I": 0.26,
+     "II": 0.28,
+     "III": 0.3
+    },
+    "Diamond": {
+     "I": 0.32,
+     "II": 0.373,
+     "III": 0.427
+    },
+    "Master": {
+     "I": 0.48,
+     "II": 0.533,
+     "III": 0.587
+    }
+   },
+   "masterCap": {
+    "male": 0.75,
+    "female": 0.64
+   }
+  },
+  {
+   "exercise": "Cable Crunch",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "stack",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.1,
+     "III": 0.2
+    },
+    "Bronze": {
+     "I": 0.3,
+     "II": 0.38,
+     "III": 0.46
+    },
+    "Silver": {
+     "I": 0.54,
+     "II": 0.592,
+     "III": 0.643
+    },
+    "Gold": {
+     "I": 0.695,
+     "II": 0.747,
+     "III": 0.798
+    },
+    "Platinum": {
+     "I": 0.85,
+     "II": 0.913,
+     "III": 0.977
+    },
+    "Emerald": {
+     "I": 1.04,
+     "II": 1.103,
+     "III": 1.167
+    },
+    "Diamond": {
+     "I": 1.23,
+     "II": 1.373,
+     "III": 1.517
+    },
+    "Master": {
+     "I": 1.66,
+     "II": 1.803,
+     "III": 1.947
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.08,
+     "III": 0.16
+    },
+    "Bronze": {
+     "I": 0.24,
+     "II": 0.31,
+     "III": 0.38
+    },
+    "Silver": {
+     "I": 0.45,
+     "II": 0.497,
+     "III": 0.543
+    },
+    "Gold": {
+     "I": 0.59,
+     "II": 0.637,
+     "III": 0.683
+    },
+    "Platinum": {
+     "I": 0.73,
+     "II": 0.79,
+     "III": 0.85
+    },
+    "Emerald": {
+     "I": 0.91,
+     "II": 0.97,
+     "III": 1.03
+    },
+    "Diamond": {
+     "I": 1.09,
+     "II": 1.227,
+     "III": 1.363
+    },
+    "Master": {
+     "I": 1.5,
+     "II": 1.637,
+     "III": 1.773
+    }
+   },
+   "masterCap": {
+    "male": 2.09,
+    "female": 1.91
+   }
+  },
+  {
+   "exercise": "Ab Crunch Machine",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "stack",
+   "confidence": "Low",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.113,
+     "III": 0.227
+    },
+    "Bronze": {
+     "I": 0.34,
+     "II": 0.447,
+     "III": 0.553
+    },
+    "Silver": {
+     "I": 0.66,
+     "II": 0.733,
+     "III": 0.807
+    },
+    "Gold": {
+     "I": 0.88,
+     "II": 0.953,
+     "III": 1.027
+    },
+    "Platinum": {
+     "I": 1.1,
+     "II": 1.193,
+     "III": 1.287
+    },
+    "Emerald": {
+     "I": 1.38,
+     "II": 1.473,
+     "III": 1.567
+    },
+    "Diamond": {
+     "I": 1.66,
+     "II": 1.873,
+     "III": 2.087
+    },
+    "Master": {
+     "I": 2.3,
+     "II": 2.513,
+     "III": 2.727
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.07,
+     "III": 0.14
+    },
+    "Bronze": {
+     "I": 0.21,
+     "II": 0.26,
+     "III": 0.31
+    },
+    "Silver": {
+     "I": 0.36,
+     "II": 0.397,
+     "III": 0.433
+    },
+    "Gold": {
+     "I": 0.47,
+     "II": 0.507,
+     "III": 0.543
+    },
+    "Platinum": {
+     "I": 0.58,
+     "II": 0.625,
+     "III": 0.67
+    },
+    "Emerald": {
+     "I": 0.715,
+     "II": 0.76,
+     "III": 0.805
+    },
+    "Diamond": {
+     "I": 0.85,
+     "II": 0.95,
+     "III": 1.05
+    },
+    "Master": {
+     "I": 1.15,
+     "II": 1.25,
+     "III": 1.35
+    }
+   },
+   "masterCap": {
+    "male": 2.94,
+    "female": 1.45
+   }
+  },
+  {
+   "exercise": "Smith Machine Bench Press",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "smith_total",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.223,
+     "III": 0.447
+    },
+    "Bronze": {
+     "I": 0.67,
+     "II": 0.747,
+     "III": 0.823
+    },
+    "Silver": {
+     "I": 0.9,
+     "II": 0.947,
+     "III": 0.993
+    },
+    "Gold": {
+     "I": 1.04,
+     "II": 1.087,
+     "III": 1.133
+    },
+    "Platinum": {
+     "I": 1.18,
+     "II": 1.233,
+     "III": 1.287
+    },
+    "Emerald": {
+     "I": 1.34,
+     "II": 1.393,
+     "III": 1.447
+    },
+    "Diamond": {
+     "I": 1.5,
+     "II": 1.613,
+     "III": 1.727
+    },
+    "Master": {
+     "I": 1.84,
+     "II": 1.953,
+     "III": 2.067
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.09,
+     "III": 0.18
+    },
+    "Bronze": {
+     "I": 0.27,
+     "II": 0.333,
+     "III": 0.397
+    },
+    "Silver": {
+     "I": 0.46,
+     "II": 0.502,
+     "III": 0.543
+    },
+    "Gold": {
+     "I": 0.585,
+     "II": 0.627,
+     "III": 0.668
+    },
+    "Platinum": {
+     "I": 0.71,
+     "II": 0.76,
+     "III": 0.81
+    },
+    "Emerald": {
+     "I": 0.86,
+     "II": 0.91,
+     "III": 0.96
+    },
+    "Diamond": {
+     "I": 1.01,
+     "II": 1.127,
+     "III": 1.243
+    },
+    "Master": {
+     "I": 1.36,
+     "II": 1.477,
+     "III": 1.593
+    }
+   },
+   "masterCap": {
+    "male": 2.18,
+    "female": 1.71
+   },
+   "note": "SL data. Smith bar weight varies by machine (often 15-25 lb, some counterbalanced); log the weight your machine displays consistently."
+  },
+  {
+   "exercise": "Smith Machine Incline Bench Press",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "smith_total",
+   "confidence": "Low",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.193,
+     "III": 0.387
+    },
+    "Bronze": {
+     "I": 0.58,
+     "II": 0.667,
+     "III": 0.753
+    },
+    "Silver": {
+     "I": 0.84,
+     "II": 0.892,
+     "III": 0.943
+    },
+    "Gold": {
+     "I": 0.995,
+     "II": 1.047,
+     "III": 1.098
+    },
+    "Platinum": {
+     "I": 1.15,
+     "II": 1.213,
+     "III": 1.277
+    },
+    "Emerald": {
+     "I": 1.34,
+     "II": 1.403,
+     "III": 1.467
+    },
+    "Diamond": {
+     "I": 1.53,
+     "II": 1.667,
+     "III": 1.803
+    },
+    "Master": {
+     "I": 1.94,
+     "II": 2.077,
+     "III": 2.213
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.067,
+     "III": 0.133
+    },
+    "Bronze": {
+     "I": 0.2,
+     "II": 0.267,
+     "III": 0.333
+    },
+    "Silver": {
+     "I": 0.4,
+     "II": 0.445,
+     "III": 0.49
+    },
+    "Gold": {
+     "I": 0.535,
+     "II": 0.58,
+     "III": 0.625
+    },
+    "Platinum": {
+     "I": 0.67,
+     "II": 0.727,
+     "III": 0.783
+    },
+    "Emerald": {
+     "I": 0.84,
+     "II": 0.897,
+     "III": 0.953
+    },
+    "Diamond": {
+     "I": 1.01,
+     "II": 1.143,
+     "III": 1.277
+    },
+    "Master": {
+     "I": 1.41,
+     "II": 1.543,
+     "III": 1.677
+    }
+   },
+   "masterCap": {
+    "male": 2.35,
+    "female": 1.81
+   },
+   "note": "Proxy: barbell incline bench (SL Smith bench is within ~1% of barbell bench)."
+  },
+  {
+   "exercise": "Smith Machine Squat",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "smith_total",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.207,
+     "III": 0.413
+    },
+    "Bronze": {
+     "I": 0.62,
+     "II": 0.753,
+     "III": 0.887
+    },
+    "Silver": {
+     "I": 1.02,
+     "II": 1.11,
+     "III": 1.2
+    },
+    "Gold": {
+     "I": 1.29,
+     "II": 1.38,
+     "III": 1.47
+    },
+    "Platinum": {
+     "I": 1.56,
+     "II": 1.667,
+     "III": 1.773
+    },
+    "Emerald": {
+     "I": 1.88,
+     "II": 1.987,
+     "III": 2.093
+    },
+    "Diamond": {
+     "I": 2.2,
+     "II": 2.44,
+     "III": 2.68
+    },
+    "Master": {
+     "I": 2.92,
+     "II": 3.16,
+     "III": 3.4
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.113,
+     "III": 0.227
+    },
+    "Bronze": {
+     "I": 0.34,
+     "II": 0.433,
+     "III": 0.527
+    },
+    "Silver": {
+     "I": 0.62,
+     "II": 0.685,
+     "III": 0.75
+    },
+    "Gold": {
+     "I": 0.815,
+     "II": 0.88,
+     "III": 0.945
+    },
+    "Platinum": {
+     "I": 1.01,
+     "II": 1.09,
+     "III": 1.17
+    },
+    "Emerald": {
+     "I": 1.25,
+     "II": 1.33,
+     "III": 1.41
+    },
+    "Diamond": {
+     "I": 1.49,
+     "II": 1.673,
+     "III": 1.857
+    },
+    "Master": {
+     "I": 2.04,
+     "II": 2.223,
+     "III": 2.407
+    }
+   },
+   "masterCap": {
+    "male": 3.64,
+    "female": 2.59
+   },
+   "note": "SL data. Smith bar weight varies by machine; be consistent."
+  },
+  {
+   "exercise": "Smith Machine RDL",
+   "aliases": [
+    "Smith Machine Romanian Deadlift"
+   ],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "smith_total",
+   "confidence": "Low",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.237,
+     "III": 0.473
+    },
+    "Bronze": {
+     "I": 0.71,
+     "II": 0.837,
+     "III": 0.963
+    },
+    "Silver": {
+     "I": 1.09,
+     "II": 1.168,
+     "III": 1.247
+    },
+    "Gold": {
+     "I": 1.325,
+     "II": 1.403,
+     "III": 1.482
+    },
+    "Platinum": {
+     "I": 1.56,
+     "II": 1.653,
+     "III": 1.747
+    },
+    "Emerald": {
+     "I": 1.84,
+     "II": 1.933,
+     "III": 2.027
+    },
+    "Diamond": {
+     "I": 2.12,
+     "II": 2.327,
+     "III": 2.533
+    },
+    "Master": {
+     "I": 2.74,
+     "II": 2.947,
+     "III": 3.153
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.157,
+     "III": 0.313
+    },
+    "Bronze": {
+     "I": 0.47,
+     "II": 0.557,
+     "III": 0.643
+    },
+    "Silver": {
+     "I": 0.73,
+     "II": 0.78,
+     "III": 0.83
+    },
+    "Gold": {
+     "I": 0.88,
+     "II": 0.93,
+     "III": 0.98
+    },
+    "Platinum": {
+     "I": 1.03,
+     "II": 1.093,
+     "III": 1.157
+    },
+    "Emerald": {
+     "I": 1.22,
+     "II": 1.283,
+     "III": 1.347
+    },
+    "Diamond": {
+     "I": 1.41,
+     "II": 1.547,
+     "III": 1.683
+    },
+    "Master": {
+     "I": 1.82,
+     "II": 1.957,
+     "III": 2.093
+    }
+   },
+   "masterCap": {
+    "male": 3.36,
+    "female": 2.23
+   },
+   "note": "Proxy: barbell Romanian deadlift (SL, ~360k qualifying results)."
+  },
+  {
+   "exercise": "Smith Machine Standing Calf Raise",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "smith_total",
+   "confidence": "Low",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.17,
+     "III": 0.34
+    },
+    "Bronze": {
+     "I": 0.51,
+     "II": 0.653,
+     "III": 0.797
+    },
+    "Silver": {
+     "I": 0.94,
+     "II": 1.042,
+     "III": 1.143
+    },
+    "Gold": {
+     "I": 1.245,
+     "II": 1.347,
+     "III": 1.448
+    },
+    "Platinum": {
+     "I": 1.55,
+     "II": 1.675,
+     "III": 1.8
+    },
+    "Emerald": {
+     "I": 1.925,
+     "II": 2.05,
+     "III": 2.175
+    },
+    "Diamond": {
+     "I": 2.3,
+     "II": 2.587,
+     "III": 2.873
+    },
+    "Master": {
+     "I": 3.16,
+     "II": 3.447,
+     "III": 3.733
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.087,
+     "III": 0.173
+    },
+    "Bronze": {
+     "I": 0.26,
+     "II": 0.377,
+     "III": 0.493
+    },
+    "Silver": {
+     "I": 0.61,
+     "II": 0.698,
+     "III": 0.787
+    },
+    "Gold": {
+     "I": 0.875,
+     "II": 0.963,
+     "III": 1.052
+    },
+    "Platinum": {
+     "I": 1.14,
+     "II": 1.255,
+     "III": 1.37
+    },
+    "Emerald": {
+     "I": 1.485,
+     "II": 1.6,
+     "III": 1.715
+    },
+    "Diamond": {
+     "I": 1.83,
+     "II": 2.1,
+     "III": 2.37
+    },
+    "Master": {
+     "I": 2.64,
+     "II": 2.91,
+     "III": 3.18
+    }
+   },
+   "masterCap": {
+    "male": 4.02,
+    "female": 3.45
+   },
+   "note": "Proxy: barbell calf raise."
+  },
+  {
+   "exercise": "Smith Machine Hip Thrust",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "smith_total",
+   "confidence": "Low",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.233,
+     "III": 0.467
+    },
+    "Bronze": {
+     "I": 0.7,
+     "II": 0.867,
+     "III": 1.033
+    },
+    "Silver": {
+     "I": 1.2,
+     "II": 1.308,
+     "III": 1.417
+    },
+    "Gold": {
+     "I": 1.525,
+     "II": 1.633,
+     "III": 1.742
+    },
+    "Platinum": {
+     "I": 1.85,
+     "II": 1.983,
+     "III": 2.117
+    },
+    "Emerald": {
+     "I": 2.25,
+     "II": 2.383,
+     "III": 2.517
+    },
+    "Diamond": {
+     "I": 2.65,
+     "II": 2.95,
+     "III": 3.25
+    },
+    "Master": {
+     "I": 3.55,
+     "II": 3.85,
+     "III": 4.15
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.167,
+     "III": 0.333
+    },
+    "Bronze": {
+     "I": 0.5,
+     "II": 0.667,
+     "III": 0.833
+    },
+    "Silver": {
+     "I": 1.0,
+     "II": 1.125,
+     "III": 1.25
+    },
+    "Gold": {
+     "I": 1.375,
+     "II": 1.5,
+     "III": 1.625
+    },
+    "Platinum": {
+     "I": 1.75,
+     "II": 1.875,
+     "III": 2.0
+    },
+    "Emerald": {
+     "I": 2.125,
+     "II": 2.25,
+     "III": 2.375
+    },
+    "Diamond": {
+     "I": 2.5,
+     "II": 2.75,
+     "III": 3.0
+    },
+    "Master": {
+     "I": 3.25,
+     "II": 3.5,
+     "III": 3.75
+    }
+   },
+   "masterCap": {
+    "male": 4.45,
+    "female": 4.0
+   },
+   "note": "Proxy: barbell hip thrust."
+  },
+  {
+   "exercise": "Smith Machine Shrug",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "smith_total",
+   "confidence": "Low",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.227,
+     "III": 0.453
+    },
+    "Bronze": {
+     "I": 0.68,
+     "II": 0.83,
+     "III": 0.98
+    },
+    "Silver": {
+     "I": 1.13,
+     "II": 1.228,
+     "III": 1.327
+    },
+    "Gold": {
+     "I": 1.425,
+     "II": 1.523,
+     "III": 1.622
+    },
+    "Platinum": {
+     "I": 1.72,
+     "II": 1.842,
+     "III": 1.963
+    },
+    "Emerald": {
+     "I": 2.085,
+     "II": 2.207,
+     "III": 2.328
+    },
+    "Diamond": {
+     "I": 2.45,
+     "II": 2.72,
+     "III": 2.99
+    },
+    "Master": {
+     "I": 3.26,
+     "II": 3.53,
+     "III": 3.8
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.077,
+     "III": 0.153
+    },
+    "Bronze": {
+     "I": 0.23,
+     "II": 0.333,
+     "III": 0.437
+    },
+    "Silver": {
+     "I": 0.54,
+     "II": 0.618,
+     "III": 0.697
+    },
+    "Gold": {
+     "I": 0.775,
+     "II": 0.853,
+     "III": 0.932
+    },
+    "Platinum": {
+     "I": 1.01,
+     "II": 1.11,
+     "III": 1.21
+    },
+    "Emerald": {
+     "I": 1.31,
+     "II": 1.41,
+     "III": 1.51
+    },
+    "Diamond": {
+     "I": 1.61,
+     "II": 1.843,
+     "III": 2.077
+    },
+    "Master": {
+     "I": 2.31,
+     "II": 2.543,
+     "III": 2.777
+    }
+   },
+   "masterCap": {
+    "male": 4.07,
+    "female": 3.01
+   },
+   "note": "SL data, small sample (~3k qualifying results)."
+  },
+  {
+   "exercise": "Pull-Ups",
+   "aliases": [
+    "Pull Ups",
+    "Pullups"
+   ],
+   "metric": "max_reps",
+   "basis": "reps",
+   "confidence": "High(M)/Low(F)",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.33,
+     "III": 0.67
+    },
+    "Bronze": {
+     "I": 1,
+     "II": 2.67,
+     "III": 4.33
+    },
+    "Silver": {
+     "I": 6,
+     "II": 7.17,
+     "III": 8.33
+    },
+    "Gold": {
+     "I": 9.5,
+     "II": 10.67,
+     "III": 11.83
+    },
+    "Platinum": {
+     "I": 13,
+     "II": 14.83,
+     "III": 16.67
+    },
+    "Emerald": {
+     "I": 18.5,
+     "II": 20.33,
+     "III": 22.17
+    },
+    "Diamond": {
+     "I": 24,
+     "II": 27.33,
+     "III": 30.67
+    },
+    "Master": {
+     "I": 34,
+     "II": 37.33,
+     "III": 40.67
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.33,
+     "III": 0.67
+    },
+    "Bronze": {
+     "I": 1,
+     "II": 1.67,
+     "III": 2.33
+    },
+    "Silver": {
+     "I": 3,
+     "II": 3.5,
+     "III": 4.0
+    },
+    "Gold": {
+     "I": 4.5,
+     "II": 5.0,
+     "III": 5.5
+    },
+    "Platinum": {
+     "I": 6,
+     "II": 6.83,
+     "III": 7.67
+    },
+    "Emerald": {
+     "I": 8.5,
+     "II": 9.33,
+     "III": 10.17
+    },
+    "Diamond": {
+     "I": 11,
+     "II": 12.67,
+     "III": 14.33
+    },
+    "Master": {
+     "I": 16,
+     "II": 17.67,
+     "III": 19.33
+    }
+   },
+   "masterCap": {
+    "male": 44,
+    "female": 21
+   },
+   "note": "Ranked by max clean reps, not e1RM. Thresholds can be fractional: a division is reached when reps >= threshold (e.g. 2.33 means 3 reps). Weighted pull-ups: convert to equivalent reps. Female values derived from SL's female average (6 reps = Intermediate) using male tier spacing."
+  },
+  {
+   "exercise": "Single-Arm Seated Cable Row",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "per_arm_stack",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.087,
+     "III": 0.173
+    },
+    "Bronze": {
+     "I": 0.26,
+     "II": 0.33,
+     "III": 0.4
+    },
+    "Silver": {
+     "I": 0.47,
+     "II": 0.518,
+     "III": 0.567
+    },
+    "Gold": {
+     "I": 0.615,
+     "II": 0.663,
+     "III": 0.712
+    },
+    "Platinum": {
+     "I": 0.76,
+     "II": 0.82,
+     "III": 0.88
+    },
+    "Emerald": {
+     "I": 0.94,
+     "II": 1.0,
+     "III": 1.06
+    },
+    "Diamond": {
+     "I": 1.12,
+     "II": 1.253,
+     "III": 1.387
+    },
+    "Master": {
+     "I": 1.52,
+     "II": 1.653,
+     "III": 1.787
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.053,
+     "III": 0.107
+    },
+    "Bronze": {
+     "I": 0.16,
+     "II": 0.207,
+     "III": 0.253
+    },
+    "Silver": {
+     "I": 0.3,
+     "II": 0.333,
+     "III": 0.367
+    },
+    "Gold": {
+     "I": 0.4,
+     "II": 0.433,
+     "III": 0.467
+    },
+    "Platinum": {
+     "I": 0.5,
+     "II": 0.543,
+     "III": 0.587
+    },
+    "Emerald": {
+     "I": 0.63,
+     "II": 0.673,
+     "III": 0.717
+    },
+    "Diamond": {
+     "I": 0.76,
+     "II": 0.86,
+     "III": 0.96
+    },
+    "Master": {
+     "I": 1.06,
+     "II": 1.16,
+     "III": 1.26
+    }
+   },
+   "masterCap": {
+    "male": 1.92,
+    "female": 1.36
+   },
+   "note": "SL male data; female scaled from two-arm seated row female/male ratio."
+  },
+  {
+   "exercise": "Cable Rear Delt Reverse Fly",
+   "aliases": [
+    "Cable Reverse Fly",
+    "Rear Delt Cable Fly"
+   ],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "per_side_stack",
+   "confidence": "Low",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.017,
+     "III": 0.033
+    },
+    "Bronze": {
+     "I": 0.05,
+     "II": 0.067,
+     "III": 0.083
+    },
+    "Silver": {
+     "I": 0.1,
+     "II": 0.117,
+     "III": 0.133
+    },
+    "Gold": {
+     "I": 0.15,
+     "II": 0.167,
+     "III": 0.183
+    },
+    "Platinum": {
+     "I": 0.2,
+     "II": 0.225,
+     "III": 0.25
+    },
+    "Emerald": {
+     "I": 0.275,
+     "II": 0.3,
+     "III": 0.325
+    },
+    "Diamond": {
+     "I": 0.35,
+     "II": 0.4,
+     "III": 0.45
+    },
+    "Master": {
+     "I": 0.5,
+     "II": 0.55,
+     "III": 0.6
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.013,
+     "III": 0.027
+    },
+    "Bronze": {
+     "I": 0.04,
+     "II": 0.057,
+     "III": 0.073
+    },
+    "Silver": {
+     "I": 0.09,
+     "II": 0.105,
+     "III": 0.12
+    },
+    "Gold": {
+     "I": 0.135,
+     "II": 0.15,
+     "III": 0.165
+    },
+    "Platinum": {
+     "I": 0.18,
+     "II": 0.2,
+     "III": 0.22
+    },
+    "Emerald": {
+     "I": 0.24,
+     "II": 0.26,
+     "III": 0.28
+    },
+    "Diamond": {
+     "I": 0.3,
+     "II": 0.347,
+     "III": 0.393
+    },
+    "Master": {
+     "I": 0.44,
+     "II": 0.487,
+     "III": 0.533
+    }
+   },
+   "masterCap": {
+    "male": 0.65,
+    "female": 0.58
+   },
+   "note": "SL ratio tab, small sample (~2.8k qualifying results)."
+  },
+  {
+   "exercise": "Bayesian Cable Curl",
+   "aliases": [
+    "Bayesian Curl"
+   ],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "per_arm_stack",
+   "confidence": "Low",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.03,
+     "III": 0.06
+    },
+    "Bronze": {
+     "I": 0.09,
+     "II": 0.107,
+     "III": 0.123
+    },
+    "Silver": {
+     "I": 0.14,
+     "II": 0.162,
+     "III": 0.183
+    },
+    "Gold": {
+     "I": 0.205,
+     "II": 0.227,
+     "III": 0.248
+    },
+    "Platinum": {
+     "I": 0.27,
+     "II": 0.285,
+     "III": 0.3
+    },
+    "Emerald": {
+     "I": 0.315,
+     "II": 0.33,
+     "III": 0.345
+    },
+    "Diamond": {
+     "I": 0.36,
+     "II": 0.407,
+     "III": 0.453
+    },
+    "Master": {
+     "I": 0.5,
+     "II": 0.547,
+     "III": 0.593
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.017,
+     "III": 0.033
+    },
+    "Bronze": {
+     "I": 0.05,
+     "II": 0.063,
+     "III": 0.077
+    },
+    "Silver": {
+     "I": 0.09,
+     "II": 0.105,
+     "III": 0.12
+    },
+    "Gold": {
+     "I": 0.135,
+     "II": 0.15,
+     "III": 0.165
+    },
+    "Platinum": {
+     "I": 0.18,
+     "II": 0.195,
+     "III": 0.21
+    },
+    "Emerald": {
+     "I": 0.225,
+     "II": 0.24,
+     "III": 0.255
+    },
+    "Diamond": {
+     "I": 0.27,
+     "II": 0.3,
+     "III": 0.33
+    },
+    "Master": {
+     "I": 0.36,
+     "II": 0.39,
+     "III": 0.42
+    }
+   },
+   "masterCap": {
+    "male": 0.64,
+    "female": 0.45
+   },
+   "note": "No published standard. Derived as 0.9 x dumbbell curl (per arm)."
+  },
+  {
+   "exercise": "Cable Hammer Curl",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "stack",
+   "confidence": "Medium",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.027,
+     "III": 0.053
+    },
+    "Bronze": {
+     "I": 0.08,
+     "II": 0.107,
+     "III": 0.133
+    },
+    "Silver": {
+     "I": 0.16,
+     "II": 0.177,
+     "III": 0.193
+    },
+    "Gold": {
+     "I": 0.21,
+     "II": 0.227,
+     "III": 0.243
+    },
+    "Platinum": {
+     "I": 0.26,
+     "II": 0.285,
+     "III": 0.31
+    },
+    "Emerald": {
+     "I": 0.335,
+     "II": 0.36,
+     "III": 0.385
+    },
+    "Diamond": {
+     "I": 0.41,
+     "II": 0.46,
+     "III": 0.51
+    },
+    "Master": {
+     "I": 0.56,
+     "II": 0.61,
+     "III": 0.66
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.02,
+     "III": 0.04
+    },
+    "Bronze": {
+     "I": 0.06,
+     "II": 0.077,
+     "III": 0.093
+    },
+    "Silver": {
+     "I": 0.11,
+     "II": 0.123,
+     "III": 0.137
+    },
+    "Gold": {
+     "I": 0.15,
+     "II": 0.163,
+     "III": 0.177
+    },
+    "Platinum": {
+     "I": 0.19,
+     "II": 0.205,
+     "III": 0.22
+    },
+    "Emerald": {
+     "I": 0.235,
+     "II": 0.25,
+     "III": 0.265
+    },
+    "Diamond": {
+     "I": 0.28,
+     "II": 0.313,
+     "III": 0.347
+    },
+    "Master": {
+     "I": 0.38,
+     "II": 0.413,
+     "III": 0.447
+    }
+   },
+   "masterCap": {
+    "male": 0.71,
+    "female": 0.48
+   }
+  },
+  {
+   "exercise": "Single-Arm Tricep Rope Pushdown",
+   "aliases": [],
+   "metric": "e1rm_bodyweight_ratio",
+   "basis": "per_arm_stack",
+   "confidence": "Low",
+   "male": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.033,
+     "III": 0.067
+    },
+    "Bronze": {
+     "I": 0.1,
+     "II": 0.127,
+     "III": 0.153
+    },
+    "Silver": {
+     "I": 0.18,
+     "II": 0.2,
+     "III": 0.22
+    },
+    "Gold": {
+     "I": 0.24,
+     "II": 0.26,
+     "III": 0.28
+    },
+    "Platinum": {
+     "I": 0.3,
+     "II": 0.322,
+     "III": 0.343
+    },
+    "Emerald": {
+     "I": 0.365,
+     "II": 0.387,
+     "III": 0.408
+    },
+    "Diamond": {
+     "I": 0.43,
+     "II": 0.48,
+     "III": 0.53
+    },
+    "Master": {
+     "I": 0.58,
+     "II": 0.63,
+     "III": 0.68
+    }
+   },
+   "female": {
+    "Iron": {
+     "I": 0.0,
+     "II": 0.027,
+     "III": 0.053
+    },
+    "Bronze": {
+     "I": 0.08,
+     "II": 0.097,
+     "III": 0.113
+    },
+    "Silver": {
+     "I": 0.13,
+     "II": 0.142,
+     "III": 0.153
+    },
+    "Gold": {
+     "I": 0.165,
+     "II": 0.177,
+     "III": 0.188
+    },
+    "Platinum": {
+     "I": 0.2,
+     "II": 0.217,
+     "III": 0.233
+    },
+    "Emerald": {
+     "I": 0.25,
+     "II": 0.267,
+     "III": 0.283
+    },
+    "Diamond": {
+     "I": 0.3,
+     "II": 0.333,
+     "III": 0.367
+    },
+    "Master": {
+     "I": 0.4,
+     "II": 0.433,
+     "III": 0.467
+    }
+   },
+   "masterCap": {
+    "male": 0.73,
+    "female": 0.5
+   },
+   "note": "No published standard. Derived as 0.5 x two-arm rope pushdown."
+  }
+ ]
+}

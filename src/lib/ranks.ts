@@ -1,0 +1,209 @@
+import { e1rm, weightedRepsEquivalent } from './oneRm';
+import type { Exercise, LiftStandard, Sex, SetType, StandardsFile } from './types';
+
+export const TIERS = ['Iron', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Emerald', 'Diamond', 'Master'] as const;
+export const DIVS = ['I', 'II', 'III'] as const;
+export const MAX_POS = TIERS.length * DIVS.length - 1; // 23 = Master III
+
+export const tierOf = (pos: number) => TIERS[Math.floor(pos / 3)];
+export const divOf = (pos: number) => DIVS[pos % 3];
+export const posLabel = (pos: number) => `${tierOf(pos)} ${divOf(pos)}`;
+
+export type Confidence = 'High' | 'Medium' | 'Low';
+
+export const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/** Parses "High", or "High(M)/Low(F)". */
+export function confidenceFor(lift: LiftStandard, sex: Sex): Confidence {
+  const c = lift.confidence.trim();
+  const m = c.match(/^(\w+)\s*\(M\)\s*\/\s*(\w+)\s*\(F\)$/i);
+  const raw = m ? (sex === 'male' ? m[1] : m[2]) : c;
+  const v = raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase();
+  return v === 'High' || v === 'Medium' ? v : 'Low';
+}
+export const confidenceLabel = (c: Confidence) => (c === 'Low' ? 'Provisional' : c);
+
+export function thresholdsFor(lift: LiftStandard, sex: Sex): number[] {
+  const t = lift[sex];
+  const out: number[] = [];
+  for (const tier of TIERS) for (const d of DIVS) out.push(Number(t[tier]?.[d] ?? 0));
+  return out;
+}
+
+export function findLift(std: StandardsFile, names: string[]): LiftStandard | undefined {
+  const keys = new Set(names.map(norm));
+  return std.lifts.find((l) => keys.has(norm(l.exercise)) || l.aliases.some((a) => keys.has(norm(a))));
+}
+
+export interface HistSet {
+  type: SetType;
+  weight: number | null; // kg
+  reps: number | null;
+}
+export interface HistSession {
+  date: number;
+  workoutId: string;
+  sets: HistSet[];
+}
+
+export type RankKind = 'standard' | 'parent' | 'personal';
+export interface RankResult {
+  kind: RankKind;
+  pos: number;
+  /** 0..1 progress toward next division (or masterCap inside Master III) */
+  progress: number;
+  score: number;
+  /** What the next step is called, e.g. "Emerald II" or "Master cap" */
+  nextLabel: string | null;
+  /** Amount needed to reach next step */
+  needed: number;
+  neededKind: 'kg' | 'reps' | 'pct';
+  lift?: LiftStandard;
+  confidence?: Confidence;
+  note?: string;
+  /** True when ranking is blocked because bodyweight is missing */
+  needsBodyweight?: boolean;
+}
+
+/** Generic placement: highest threshold reached, progress toward next (cap after Master III). */
+export function place(score: number, th: number[], cap: number) {
+  let pos = 0;
+  for (let i = 0; i < th.length; i++) if (score >= th[i] - 1e-9) pos = i;
+  const lo = th[pos];
+  const hi = pos < MAX_POS ? th[pos + 1] : cap;
+  const progress = hi > lo ? Math.min(1, Math.max(0, (score - lo) / (hi - lo))) : 1;
+  return { pos, lo, hi, progress, nextLabel: pos < MAX_POS ? posLabel(pos + 1) : score >= cap ? null : 'Master cap' };
+}
+
+const countsForRank = (s: HistSet) => s.type !== 'warmup' && (s.reps ?? 0) > 0;
+
+/** Best e1RM over working sets of 1–10 reps (sets over 10 reps and warm-ups ignored). */
+export function bestRankE1rm(sessions: HistSession[]): number {
+  let best = 0;
+  for (const se of sessions)
+    for (const s of se.sets)
+      if (countsForRank(s) && (s.reps ?? 0) <= 10 && (s.weight ?? 0) > 0) best = Math.max(best, e1rm(s.weight!, s.reps!));
+  return best;
+}
+
+export function bestPullupReps(sessions: HistSession[], bw: number | null): number {
+  let best = 0;
+  for (const se of sessions)
+    for (const s of se.sets) {
+      if (!countsForRank(s)) continue;
+      const added = s.weight ?? 0;
+      const v = added > 0 && bw ? weightedRepsEquivalent(bw, added, s.reps!) : s.reps!;
+      best = Math.max(best, v);
+    }
+  return best;
+}
+
+/** Personal thresholds: tier starts [0,5,10,...,80]; divisions split each tier into thirds. */
+export function personalThresholds(tierStarts: number[]): { th: number[]; cap: number } {
+  const th: number[] = [];
+  const masterSpan = tierStarts[7] - tierStarts[6] || 20;
+  const cap = tierStarts[7] + masterSpan;
+  for (let t = 0; t < 8; t++) {
+    const lo = tierStarts[t];
+    const hi = t < 7 ? tierStarts[t + 1] : cap;
+    for (let d = 0; d < 3; d++) th.push(lo + ((hi - lo) * d) / 3);
+  }
+  return { th, cap };
+}
+
+/** Per-session best value for personal rank: e1RM if weight was used, else reps. */
+function sessionValue(se: HistSession, useReps: boolean): number {
+  let best = 0;
+  for (const s of se.sets) {
+    if (!countsForRank(s)) continue;
+    const v = useReps ? s.reps! : e1rm(s.weight ?? 0, s.reps!);
+    best = Math.max(best, v);
+  }
+  return best;
+}
+
+export function personalScore(sessions: HistSession[]): number | null {
+  const sorted = [...sessions].sort((a, b) => a.date - b.date);
+  const useReps = !sorted.some((se) => se.sets.some((s) => countsForRank(s) && (s.weight ?? 0) > 0));
+  const vals = sorted.map((se) => sessionValue(se, useReps)).filter((v) => v > 0);
+  if (!vals.length) return null;
+  const baseline = Math.max(...vals.slice(0, 3));
+  const best = Math.max(...vals);
+  return baseline > 0 ? (best / baseline - 1) * 100 : 0;
+}
+
+export interface RankContext {
+  std: StandardsFile;
+  sex: Sex;
+  bw: number | null; // kg
+  personalTierStarts: number[];
+}
+
+export function rankExercise(ex: Exercise, sessions: HistSession[], ctx: RankContext): RankResult | null {
+  const hasData = sessions.some((se) => se.sets.some(countsForRank));
+  if (!hasData) return null;
+
+  const direct = findLift(ctx.std, [ex.name, ...ex.aliases]);
+  const parent = !direct && ex.parentLift ? findLift(ctx.std, [ex.parentLift]) : undefined;
+  const lift = direct ?? parent;
+
+  if (lift) {
+    const th = thresholdsFor(lift, ctx.sex);
+    const cap = lift.masterCap[ctx.sex];
+    const base = {
+      kind: (direct ? 'standard' : 'parent') as RankKind,
+      lift,
+      confidence: confidenceFor(lift, ctx.sex),
+      note: lift.note,
+    };
+    if (lift.metric === 'max_reps') {
+      const score = bestPullupReps(sessions, ctx.bw);
+      const p = place(score, th, cap);
+      return { ...base, pos: p.pos, progress: p.progress, score, nextLabel: p.nextLabel, needed: Math.max(1, Math.ceil(p.hi - score - 1e-9)), neededKind: 'reps' };
+    }
+    const ratio = parent ? ex.parentRatio || 1 : 1;
+    const best = bestRankE1rm(sessions) * ratio;
+    if (!ctx.bw) {
+      return { ...base, pos: 0, progress: 0, score: 0, nextLabel: null, needed: 0, neededKind: 'kg', needsBodyweight: true };
+    }
+    if (best <= 0) return null; // only >10-rep sets so far
+    const score = best / ctx.bw;
+    const p = place(score, th, cap);
+    const needed = Math.max(0, (p.hi * ctx.bw - best) / ratio);
+    return { ...base, pos: p.pos, progress: p.progress, score, nextLabel: p.nextLabel, needed, neededKind: 'kg' };
+  }
+
+  const score = personalScore(sessions);
+  if (score == null) return null;
+  const { th, cap } = personalThresholds(ctx.personalTierStarts);
+  const p = place(score, th, cap);
+  return { kind: 'personal', pos: p.pos, progress: p.progress, score, nextLabel: p.nextLabel, needed: Math.max(0, p.hi - score), neededKind: 'pct' };
+}
+
+/** Main compound groups used for the overall rank. Any listed variant counts; best variant wins. */
+export const OVERALL_GROUPS: { key: string; label: string; names: string[] }[] = [
+  { key: 'bench', label: 'Bench', names: ['Bench Press', 'Smith Machine Bench Press'] },
+  { key: 'squat', label: 'Squat', names: ['Squat', 'Smith Machine Squat'] },
+  { key: 'deadlift', label: 'Deadlift', names: ['Deadlift'] },
+  { key: 'ohp', label: 'OHP', names: ['Overhead Press', 'Smith Machine Overhead Press'] },
+  { key: 'pullups', label: 'Pull-Ups', names: ['Pull-Ups'] },
+];
+
+export function overallRank(entries: { ex: Exercise; rank: RankResult | null }[]) {
+  const parts: { key: string; label: string; pos: number | null }[] = [];
+  for (const g of OVERALL_GROUPS) {
+    const keys = new Set(g.names.map(norm));
+    let best: number | null = null;
+    for (const { ex, rank } of entries) {
+      if (!rank || rank.kind === 'personal' || rank.needsBodyweight) continue;
+      if (!keys.has(norm(ex.name))) continue;
+      best = best == null ? rank.pos + rank.progress : Math.max(best, rank.pos + rank.progress);
+    }
+    parts.push({ key: g.key, label: g.label, pos: best });
+  }
+  const got = parts.filter((p) => p.pos != null).map((p) => p.pos!);
+  if (!got.length) return { pos: null as number | null, progress: 0, parts };
+  const avg = got.reduce((a, b) => a + b, 0) / got.length;
+  const pos = Math.min(MAX_POS, Math.floor(avg + 1e-9));
+  return { pos, progress: Math.min(1, avg - pos), parts };
+}
